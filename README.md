@@ -22,3 +22,5 @@ Data cleaning: We first filtered the UNC data to newspapers only, matched each p
 3. Create a .env file in the main folder with your Census API Key: census_api_key=YOURKEY
 4. Run code/cleaning_data.R
 
+# URL to Repo
+https://github.com/marinalego/Final-Project
