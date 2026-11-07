@@ -1,0 +1,71 @@
+---
+title: "Team Proposal"
+subtitle: "Data Science for Public Policy"
+author: "Marina Legorreta (mil36) .... "
+format: pdf
+execute: 
+  warning: false
+  message: false
+editor_options: 
+  chunk_output_type: console
+knitr:
+  opts_chunk:
+    results: "hold"
+---
+
+All teams need to submit a project proposal on Canvas. The proposal should be 2-3 paragraphs and include the names on the team, a brief description of the motivating question, all data sources that will be used, a description of the approach, and the two or three of the biggest anticipated technical hurdles in the project. Please cite any projects that you are emulating or building upon from other classes or  other researchers. 
+
+## Team Members
+Marina Legorreta
+...
+...
+
+
+
+## Research Question
+
+More than 2,000 U.S. newspapers have closed since 2004 leaving many communities with limited or no local news coverage (Hayes and Lawless 2021). In addition to being strongly associated with higher participation and political knowledge, local news is the main way voters acquire the necessary tools to hold state and local officeholders accountable (Arnold 2004; Hayes and Lawless 2015, 2021). Although a prominent data source for these closures, UNC News Desert Database has limited coverage and has not been updated since 2020. Since we know local news is declining and that it has negative consequences, its important that we identify which communities are undeserved. For the final project we will investigate the following question: can county demographics predict whether a county has local newspaper? By building a model that can predict this could help fix data limitations and in doing so identify counties at risk of becoming news deserts. 
+
+
+
+
+## Data Sources
+
+1. UNC Center for Innovation and Sustainability in Local Media's News Deserts Database (Abernathy 2020): provides publication, frequency, and circulation data for U.S. newspapers by county in five snapshot years (2004, 2014, 2016, 2018, 2020). To our knowledge, it is the most comprehensive data set of local newspapers in the last decade. The key variables are variables  `total_circulation` and `county` which we match to county FIPS codes using tidycensus. 
+
+2. U.S. Census Data, American Community Survey 5 year estimates (2009 - 2024): provides county level estimates of population, income, poverty, age, race/ethnicity, education, broadband access, and citizen voting age population. We will pull these variables through the Census API. These variables contain economic and demographic conditions which we argue predict whether a county can sustain a newspaper. Census variables are matched to each snapshot year. 
+
+3. MIT Election Data and Sciences Lab (MEDSL), County Presidential Election returns (2000-2024): reports county level presidential vote counts by candidate and party for every election from 2000 to 2024. We use this data to calculate vote shares by party, competitiveness, and voter turnout which we argue are also predictors to sustaining papers. We match the most recent presidential election to the snapshot year. 
+
+We will merge the three datasets by county FIPS code into one county year dataset. 
+
+
+
+## Approach
+
+Since the UNC data is has individual newspapers by snapshot year as the unit of analysis but we are interested in predicting outcomes for counties, we will first aggregate the data to the county level, counting the number of newspapers and summing their total circulation for each county across the years. Counties not in the UNC data will be coded as having zero newspapers and zero circulation, but will be retained in the analysis, since these news deserts are important parts of the predict model. We will model two outcomes. First, whether a county has at least one local newspaper, which we will use a classification model to predict. Second, newspaper circulation per 1,000 residents (often the unit in the literature), which we will use regression models to predict. We can then evaluate the models using accuracy, precision and recall for the classification model and RMSE and MAE for the regression model. 
+
+
+
+
+## Anticipated Technical Hurdles
+
+1. Matching across time and geography: the sources use different time periods, specifically snapshot years vs overlapping ACS 5-year estimates vs four year election cycles. Additionally, a small number of county FIPS codes changed over this time period. As a result the variables will not line up perfectly, but it is the best possible data, so we will make do. 
+
+2. Measurement error data: ACS estimates have large margins of error in counties with small populations (Loving, TX estimated to have 33 residents for example), which means that some of these estimates can be far away from the truth. We must therefore keep in mind that they are only estimates and adapt when using them does not make sense. For example, when calculating turnout rates, we dropped counties with less than 4,000 residents because they all predicted turnout rates above 100% which makes no sense. Based on how our analysis goes, we might consider dropping them entirely. 
+
+3. Errors in UNC data: At the same time, the UNC data source stresses that circulation figures come from industry sources which can be self-reported or out of data, with error rates up to 20% in some cases. Again, we will adapt to what makes the most sense, and catalog these choices along the way. 
+
+
+
+## References
+
+Abernathy, Penelope Muse. 2020. “US News Deserts Database.” https://usnewsdeserts.cislm.org/ (September 27, 2026). 
+
+Arnold, R. Douglas. 2004. Congress, the Press, and Political Accountability. New York: Russell Sage Foundation. 
+
+Hayes, Danny, and Jennifer L. Lawless. 2015. “As Local News Goes, So Goes Citizen Engagement: Media, Knowledge, and Participation in US House Elections.” The Journal of Politics 77(2): 447–62. doi:10.1086/679749. 
+
+Hayes, Danny, and Jennifer L. Lawless. 2021. News Hole: The Demise of Local Journalism and Political Engagement. Cambridge, UK: Cambridge University Press. 
+
+
