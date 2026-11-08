@@ -1,7 +1,7 @@
 ---
 title: "Team Proposal"
 subtitle: "Data Science for Public Policy"
-author: "Marina Legorreta (mil36) .... "
+author: "Marina Legorreta (mil36) | Sieun Sim (ss5767) | Sejin Kim (...) "
 format: pdf
 execute: 
   warning: false
@@ -17,8 +17,8 @@ All teams need to submit a project proposal on Canvas. The proposal should be 2-
 
 ## Team Members
 Marina Legorreta
-...
-...
+Sieun Sim
+Sejin Kim
 
 
 
