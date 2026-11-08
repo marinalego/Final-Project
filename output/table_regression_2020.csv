@@ -1,0 +1,4 @@
+model,rmse_log,mae_log,rsq,mae_per1k
+baseline (median),0.869,0.586,NA,143.219
+ols,0.784,0.484,0.179,115.828
+rf,0.68,0.403,0.437,96.661
