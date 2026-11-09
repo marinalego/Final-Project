@@ -1,7 +1,7 @@
 ---
 title: "Team Proposal"
 subtitle: "Data Science for Public Policy"
-author: "Marina Legorreta (mil36) | Sieun Sim (ss5767) | Sejin Kim (...) "
+author: "Marina Legorreta (mil36) | Sieun Sim (ss5767) | Sejin Kim (sk2723) "
 format: pdf
 execute: 
   warning: false
@@ -16,8 +16,8 @@ knitr:
 All teams need to submit a project proposal on Canvas. The proposal should be 2-3 paragraphs and include the names on the team, a brief description of the motivating question, all data sources that will be used, a description of the approach, and the two or three of the biggest anticipated technical hurdles in the project. Please cite any projects that you are emulating or building upon from other classes or  other researchers. 
 
 ## Team Members
-Marina Legorreta
-Sieun Sim
+Marina Legorreta,
+Sieun Sim,
 Sejin Kim
 
 
