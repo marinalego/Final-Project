@@ -1,0 +1,34 @@
+
+Call:
+stats::lm(formula = log_circ ~ ., data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.5806 -0.2970  0.0397  0.3628  1.8713 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         4.087781   0.013761 297.052  < 2e-16 ***
+log_pop            -0.309030   0.022202 -13.919  < 2e-16 ***
+median_hh_inc      -0.069627   0.032644  -2.133 0.033030 *  
+poverty_rate       -0.044907   0.029604  -1.517 0.129405    
+share_under_18      0.012308   0.021578   0.570 0.568476    
+share_65_over       0.027586   0.025296   1.091 0.275584    
+share_black        -0.101702   0.019082  -5.330 1.07e-07 ***
+share_hispanic     -0.090554   0.024404  -3.711 0.000211 ***
+share_asian         0.015030   0.021362   0.704 0.481737    
+share_foreign_born  0.023411   0.030050   0.779 0.436009    
+share_no_hs         0.027034   0.028985   0.933 0.351074    
+share_bach_degree  -0.012571   0.030119  -0.417 0.676437    
+share_grad_degree  -0.001465   0.027914  -0.052 0.958140    
+dem_share_2party    0.186386   0.028998   6.428 1.54e-10 ***
+competitiveness     0.080837   0.020449   3.953 7.92e-05 ***
+turnout_vap        -0.010313   0.023436  -0.440 0.659919    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.6835 on 2533 degrees of freedom
+  (158 observations deleted due to missingness)
+Multiple R-squared:  0.1587,	Adjusted R-squared:  0.1537 
+F-statistic: 31.85 on 15 and 2533 DF,  p-value: < 2.2e-16
+

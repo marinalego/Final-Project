@@ -26,6 +26,7 @@ output: github_document
 ## Population Variables: 
 - `population`: B01003_001E (TOTAL POPULATION)
 - `nativity_total`: B05002_001E (TOTAL POPULATION WHOSE NATIVITY COULD BE DETERMINED)
+- `households`: B11001_001E (TOTAL NUMBER OF HOUSEHOLDS)
 - `foreign_born`: B05002_013E (TOTAL FOREIGN BORN)
 - `share_foreign_born`: `foreign_born` / `nativity_total`
 

@@ -1,0 +1,41 @@
+# A tibble: 5 × 8
+   mtry min_n .metric .estimator  mean     n std_err
+  <int> <int> <chr>   <chr>      <dbl> <int>   <dbl>
+1     6    18 pr_auc  binary     0.341     5 0.0111 
+2     7    35 pr_auc  binary     0.339     5 0.0124 
+3     4     2 pr_auc  binary     0.335     5 0.0153 
+4    12    40 pr_auc  binary     0.334     5 0.0137 
+5    11    23 pr_auc  binary     0.333     5 0.00885
+# ℹ 1 more variable: .config <chr>
+# A tibble: 1 × 4
+  .metric .estimator .estimate .config        
+  <chr>   <chr>          <dbl> <chr>          
+1 pr_auc  binary         0.483 pre0_mod0_post0
+# A tibble: 4 × 3
+  desert persistence     n
+  <fct>        <dbl> <int>
+1 desert           0    31
+2 desert           1   136
+3 paper            0  2776
+4 paper            1    36
+# A tibble: 1 × 2
+  precision recall
+      <dbl>  <dbl>
+1     0.791  0.814
+             Variable  Importance
+1             log_pop 0.039371808
+2    dem_share_2party 0.025976622
+3     competitiveness 0.016238270
+4         share_black 0.014075643
+5   share_bach_degree 0.012717520
+6         share_asian 0.010872124
+7         share_white 0.010833863
+8   share_grad_degree 0.009959692
+9       share_65_over 0.009422584
+10       poverty_rate 0.008459832
+11     share_hispanic 0.008123483
+12      median_hh_inc 0.007722141
+13 share_foreign_born 0.007683944
+14        share_no_hs 0.007460573
+15        turnout_vap 0.005708877
+16     share_under_18 0.004957189

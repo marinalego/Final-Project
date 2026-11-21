@@ -6,6 +6,7 @@ library(tidymodels)
 library(vip)
 library(usmap)
 library(scales)
+library(ranger)
 tidymodels_prefer()
 
 set.seed(8009)
@@ -18,8 +19,8 @@ dir.create("output", showWarnings = FALSE)
 df <- read_csv("data/clean/analysis_data.csv", col_types = cols(county_fips = col_character())) |>
   mutate(
     desert  = factor(if_else(has_paper == "no", "desert", "paper"), levels = c("desert", "paper")),
-    log_pop = log(population),
-    va_city = as.integer(str_starts(county_fips, "51") & as.integer(str_sub(county_fips, 3, 5)) >= 510)
+    log_pop = log(population) #,
+    #va_city = as.integer(str_starts(county_fips, "51") & as.integer(str_sub(county_fips, 3, 5)) >= 510)
   )
 
 predictors <- c(
@@ -27,8 +28,8 @@ predictors <- c(
   "median_age", "share_under_18", "share_65_over",
   "share_white", "share_black", "share_hispanic", "share_asian", "share_aian", "share_foreign_born",
   "share_no_hs", "share_bach_degree", "share_grad_degree",
-  "dem_share_2party", "competitiveness", "turnout_vap",
-  "va_city"
+  "dem_share_2party", "competitiveness", "turnout_vap" #,
+  #"va_city"
 )
 
 # readable names for tables and figures
@@ -41,8 +42,8 @@ var_labels <- c(
   share_aian = "American Indian / Alaska Native", share_foreign_born = "Foreign-born",
   share_no_hs = "No high school diploma", share_bach_degree = "Bachelor's degree",
   share_grad_degree = "Graduate degree", dem_share_2party = "Democratic two-party vote share",
-  competitiveness = "Two-party margin", turnout_vap = "Voter turnout (VAP)",
-  va_city = "Virginia independent city"
+  competitiveness = "Two-party margin", turnout_vap = "Voter turnout (VAP)" #,
+  #va_city = "Virginia independent city"
 )
 
 # check: desert share by year 

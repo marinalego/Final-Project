@@ -46,9 +46,11 @@ output: github_document
 2. Turnout rates count presidential votes, not ballots, since spoiled or blank ballots were not included. 
 3. Some counties reported votes separtley by mode (early, eletion day, absentee) in addition to the TOTAL row, so when a county has a TOTAL row, only the TOTAL row is used, if not votes would be double counted. 
 4. Alaska was excluded entirely since MEDSL records Alaska results by state House district instead of by borough (or county), therefore the geography does not match the Census county estimates.
-5. VAP and CVAP come from ACS 5-year estiamtes (refer to census_data_codebook or census_data.csv for more info). THe 2008 election is matched to the 2005-2009 ACS. The 2012 to 2024 electiosna re matched to the 5 year estimate ending in that election year (for example 2020 uses 2016-2020). Since ACS estiamtes begin in 2005-2009, turnout is missing for 2000 and 2004. 
-6. CVAP is caluclated by (B05003_008 - B05003_012) + (B05003_019 - B05003_023). Refer to census_data_codebook or census_data.csv for more info.
+5. VAP and CVAP come from ACS 5-year estimates (refer to census_data_codebook or census_data.csv for more info). The 2008 election is matched to the 2005-2009 ACS. The 2012 to 2024 election are matched to the 5 year estimate ending in that election year (for example 2020 uses 2016-2020). Since ACS estimates begin in 2005-2009, turnout is missing for 2000 and 2004. 
+6. CVAP is calculated by (B05003_008 - B05003_012) + (B05003_019 - B05003_023). Refer to census_data_codebook or census_data.csv for more info.
 7. Counties with population estimates under 4000 do not have turnout calcualtions. ACS estiamtes in these counties have large sampling error, so 23 counties had turnout rates above 100% (for example Loving County TV in 2024 had 97 votes cast while the CVAP estimate of 33). Every case above 100% was in a county under 4,000 people. 
-8. Consecutive 5-year estiamtes share survey years, so changes in turnout between elections party reflect "smoothed" denominators, rather than true year to year population change. 
+8. Consecutive 5-year estimates share survey years, so changes in turnout between elections party reflect "smoothed" denominators, rather than true year to year population change. 
+9. MEDSL uses its own identifier for Kansas City, MO that has no matching Census fips county code. Its votes were added to Jackson county which covers most of the city. As a result, Jackson county votes might be slighly overstated. 
+
 
 

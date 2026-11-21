@@ -1,0 +1,5 @@
+model,pr_auc
+Random guessing,0.056059080228264516
+"Random forest, cross-validation (new counties)",0.3405559284542526
+"Random forest, 2020 test (same counties)",0.4825180079429873
+Copying 2018 status,0.8077375542364766

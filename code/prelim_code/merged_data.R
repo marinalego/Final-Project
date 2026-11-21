@@ -1,3 +1,5 @@
+library(tidyverse)
+
 # ==============================================================================
 # merging the three datasets into one county-year dataset
 # unit: county x newspaper snapshot year (2014, 2016, 2018, 2020
@@ -6,7 +8,8 @@
 snap_years <- c(2014, 2016, 2018, 2020)   # 2004 dropped: no ACS before 2009
 # Counties excluded: Alaska (no county-level election returns; boroughs also
 # changed in 2015 and 2020) and Kalawao, HI (15005; no election returns, ~80 residents)
-drop_fips <- function(fips) str_starts(fips, "02") | fips == "15005"
+# Virginia droppped becasue of independent cities 
+drop_fips <- function(fips) str_starts(fips, "02") | fips == "15005" | str_starts(fips, "51")
 
 # load clean data 
 news     <- read_csv("data/clean/news_data.csv",     col_types = cols(county_fips = col_character()))

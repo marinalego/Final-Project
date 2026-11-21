@@ -47,4 +47,5 @@ output: github_document
 4. Newspapers are located by headquarters or mailing address which might not overlapp exactly with circulation area. 
 5. County names were standardized and matched to Census county FIPS codes. A handfull of county names were corrected by head due to typos or inconsistent suffixes (Virginia independent cities, Alaska renamed areas ect) a new papers were listed under the wrong county or state and fixed so that all rows match a FIPS code. 
 6. Counties with no newspaper do not appear in the data (they are absent, not coded as zero).
-7. Papers that are present in one snapshit year and absent in the next either closed or merged in between, though those dates are not observed.
+7. Papers that are present in one snapshot year and absent in the next either closed or merged in between, though those dates are not observed.
+8. One dulpliate newspaper row was found and dropped. 

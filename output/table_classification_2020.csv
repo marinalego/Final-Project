@@ -1,7 +1,0 @@
-model,cutoff,accuracy,precision,recall,f_meas,roc_auc,pr_auc
-logit,0.50,0.939,0.721,0.148,0.245,NA,NA
-rf,0.50,0.949,0.825,0.314,0.455,NA,NA
-logit,CV-tuned,0.922,0.421,0.429,0.425,NA,NA
-rf,CV-tuned,0.94,0.549,0.614,0.58,NA,NA
-logit,any,NA,NA,NA,NA,0.817,0.384
-rf,any,NA,NA,NA,NA,0.902,0.606

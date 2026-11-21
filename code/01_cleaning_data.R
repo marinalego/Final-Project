@@ -4,6 +4,14 @@ library(jsonlite)
 library(httr)
 library(dotenv)
 
+
+# cleaning and pulling data to prepare for merge
+# dataset 1: UNC Newspaper Data, unit of analysis is newspaper by year (cleaned to news_data.csv)
+# dataset 2: US Census Data, pulled using API, unit of analysis is county fips by year (pulled to census_data.csv)
+# dataset 3: MEDSL election data, unit of analysis is county fips by year (cleaned to election_data.csv)
+
+
+
 # stores and prepares census key
 load_dot_env()
 census_key <- Sys.getenv("census_api_key")
@@ -14,6 +22,8 @@ census_key <- Sys.getenv("census_api_key")
 news_data <- read_csv("data/raw/full_UNC_data.csv")
 glimpse(news_data)
 head(news_data)
+nrow(news_data) # 38340
+
 
 # filter the news dataset to only include newspapers and variables of interest 
 news_data <- news_data |>
@@ -22,11 +32,12 @@ news_data <- news_data |>
     -database, -source_id, -spa_member, -owner_id, -owner_name, -website,
     -circulation_source, -ep_audit_source, -station_type, -group, -`am/fm`,
     -original_content_station, -outlet_type
-  )
+  ) |>
+  distinct(outlet_id, year, .keep_all = TRUE)
 head(news_data)
 
 # count rows before join
-nrow(news_data) # 38340
+nrow(news_data) # 38339, one duplicate dropped
 
 # take table of county FIPS codes from tidycensus
 county_fips <- fips_codes |>
@@ -44,7 +55,7 @@ news_data <- news_data |>
     county_clean = str_remove(county_clean, " (city and borough|county|parish|borough|census area|municipality)$")
   ) |>
   left_join(county_fips, by = c("state", "county_clean")) # join county fips to news dataset
-nrow(news_data) # 38340, same as before so no rows were deleted
+nrow(news_data) # 38339, same as before so no rows were deleted
 
 # finding rows that did not match
 news_data |>
@@ -61,7 +72,7 @@ write_csv(news_data, "data/clean/news_data.csv")
 age_vars <- str_c("B01001_", str_pad(1:49, width = 3, pad = "0"), "E")
 
 other_vars <- c(
-  "B01003_001E", "B05002_001E", "B05002_013E", # population vars
+  "B01003_001E", "B05002_001E", "B05002_013E", "B11001_001E", # population vars
   "B05003_008E", "B05003_012E", "B05003_019E", "B05003_023E", # cvap vars
   "B19013_001E", "B19301_001E", "B17001_001E","B17001_002E", # inc and poverty vars
   "B03002_001E", "B03002_003E", "B03002_004E", # race and ethnicity vars 
@@ -115,10 +126,10 @@ get_county_acs <- function(year, vars, census_key) {
 }
 
 # pull the data (uncomment to run API)
-# census_age <- map_df(2009:2024, .f = get_county_acs, vars = age_vars, census_key = census_key)
-# census_other <- map_df(2009:2024, .f = get_county_acs, vars = other_vars, census_key = census_key)
-# census_educ <- map_df(2009:2024, .f = get_county_acs, vars = educ_vars, census_key = census_key)
-# census_internet <- map_df(2017:2024, .f = get_county_acs, vars = internet_vars, census_key = census_key)
+census_age <- map_df(2009:2024, .f = get_county_acs, vars = age_vars, census_key = census_key)
+census_other <- map_df(2009:2024, .f = get_county_acs, vars = other_vars, census_key = census_key)
+census_educ <- map_df(2009:2024, .f = get_county_acs, vars = educ_vars, census_key = census_key)
+census_internet <- map_df(2017:2024, .f = get_county_acs, vars = internet_vars, census_key = census_key)
 
 census_raw <- census_age |>
   left_join(census_other, by = c("county_fips", "acs_year")) |>
@@ -137,6 +148,7 @@ census_data <- census_raw |>
     
     # population variables
     population = B01003_001E,
+    households = B11001_001E, 
     nativity_total = B05002_001E,
     foreign_born = B05002_013E,
     share_foreign_born = foreign_born / nativity_total,
@@ -227,7 +239,7 @@ glimpse(census_data)
 census_data |>
   count(acs_year)
 
-write_csv(census_data, "data/clean/census_data.csv", col_types = cols(county_fips = col_character()))
+write_csv(census_data, "data/clean/census_data.csv")
 
 
 
@@ -250,6 +262,9 @@ election_data <- MEDSL_data |>
       votes_other = sum(candidatevotes[!party %in% c("DEMOCRAT", "REPUBLICAN")], na.rm = TRUE)
     ) |> # creating vote totals by party 
   ungroup() |>
+  mutate(county_fips = if_else(county_fips  == "2938000", "29095", county_fips)) |>
+  group_by(county_fips, year) |> # adjusting Kansas City to match Jackson County
+  summarize(across(c(votes_dem, votes_rep, votes_other), sum), .groups = "drop") |>
   rename(election_year = year) |>
   mutate(
     total_votes = votes_dem + votes_rep + votes_other, 
