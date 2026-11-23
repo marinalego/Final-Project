@@ -22,7 +22,7 @@ Merging decisions:
 
 - Broadband dropped: ACS internet table (B28002) starts in 2017, so it is missing for 2014 and 2016.
 
-- Alaska dropped since many boroughs and census areas are too small to be reliable and dont merge easily. Virginia dropped since UNC assigns papers to their headquarters only so many independent cities appear as news deserts even if they have a paper. Kalawao County, HI dropped: no county-level presidential returns in MEDSL (most likely because its very small).
+- Alaska dropped since many boroughs and census areas are too small to be reliable and dont merge easily. Virginia dropped since UNC assigns papers to their headquarters only so many independent cities appear as news deserts even if they have a paper. Kalawao County, HI dropped: no county-level presidential returns in MEDSL (most likely because it's very small).
 
 - Data quality flags added: `circ_incomplete` (some papers in the county lack circulation figures) and `circ_outlier` (more than 250 copies per 100 residents, since average household is 2.5).
 
@@ -52,13 +52,14 @@ This section includes the following:
 
 - code/01_cleaning_data.R: cleans the data and creates the three clean datasets
 - code/02_merging_data.R: merges the three clean datasets into analysis_data.csv
-- data/raw/: newspaper and election files the code originally pulls from which have been edited by hand (see codebooks)
-- data/clean/: news_data.csv. census_data.csv, election_data.csv
+- code/03_descriptive_basic_analysis.R: descriptive tables, figures, and logit/OLS models
+- code/04_ml_models.R: random forest model predicting news deserts
+- data/clean/: news_data.csv, census_data.csv, election_data.csv, analysis_data.csv
 - output/:
-  - results_summary.md: complies important results and interprets them
+  - results_summary.md: compiles important results and interprets them
   - Descriptive figures: fig1_desert_map.png, fig2_decline.png, fig3_differences.png
   - Model figures: fig4_logit_odds.png
-  - Tables and Model Outputs: table_scope_by_year.csv, logit_summary.txt, ols_summary.txt
+  - Tables and Model Outputs: table_scope_by_year.csv, logit_summary.txt, ols_summary.txt, desert_rf_output.txt
 - codebooks/: one codebook for each clean dataset
 - final_project.Rproj: RStudio project file
 - .gitignore: files excluded from GitHub
@@ -71,6 +72,7 @@ This section includes the following:
 4.  Run code/01_cleaning_data.R
 5.  Run code/02_merging_data.R
 6.  Run code/03_descriptive_basic_analysis.R
+7.  Run code/04_ml_models.R
 
 Steps 5–7 only read the clean CSVs, so they can be run without a Census API key.
 
