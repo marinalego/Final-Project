@@ -1,12 +1,11 @@
 # A tibble: 5 × 8
-   mtry min_n .metric .estimator  mean     n std_err
-  <int> <int> <chr>   <chr>      <dbl> <int>   <dbl>
-1     6    18 pr_auc  binary     0.341     5 0.0111 
-2     7    35 pr_auc  binary     0.339     5 0.0124 
-3     4     2 pr_auc  binary     0.335     5 0.0153 
-4    12    40 pr_auc  binary     0.334     5 0.0137 
-5    11    23 pr_auc  binary     0.333     5 0.00885
-# ℹ 1 more variable: .config <chr>
+   mtry min_n .metric .estimator  mean     n std_err .config         
+  <int> <int> <chr>   <chr>      <dbl> <int>   <dbl> <chr>           
+1     6    18 pr_auc  binary     0.341     5 0.0111  pre0_mod04_post0
+2     7    35 pr_auc  binary     0.339     5 0.0124  pre0_mod05_post0
+3     4     2 pr_auc  binary     0.335     5 0.0153  pre0_mod03_post0
+4    12    40 pr_auc  binary     0.334     5 0.0137  pre0_mod08_post0
+5    11    23 pr_auc  binary     0.333     5 0.00885 pre0_mod07_post0
 # A tibble: 1 × 4
   .metric .estimator .estimate .config        
   <chr>   <chr>          <dbl> <chr>          

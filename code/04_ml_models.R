@@ -98,6 +98,8 @@ var_labels <- c(
   turnout_vap        = "Voter turnout (VAP)"
 )
 
+circ_labels <- c(var_labels, log_pop = "Population (log)")
+
 
 
 # random forest for news deserts, testing whether county demographics and politics can predict which counties are news deserts
@@ -210,6 +212,167 @@ capture.output(
   vip::vi(extract_fit_parsnip(desert_final)),
   file = "output/desert_rf_output.txt"
 )
+
+
+# random forest for circulation
+# how many copies circulate per 100 households, among counties with at least one newspaper
+# same design as the desert model: trained on 2014-2018, tested on 2020, CV folds grouped by country
+
+# rsq_trad = 1 - SSE/SST, comparable across all models (rsq is NA for a constant prediction)
+circ_metrics <- metric_set(rsq_trad, rmse, mae)
+
+
+# data: same sample as the OLS in 03 
+circ_data_all <- df |>
+  filter(has_paper == "yes", !is.na(circ_per_100hh), !circ_outlier) |>
+  mutate(log_circ = log1p(circ_per_100hh)) 
+
+circ_data <- circ_data_all |>
+  select(county_fips, year, log_circ, all_of(predictors)) |>
+  arrange(year)
+
+count(circ_data, year) 
+
+circ_split <- make_splits(
+  x = filter(circ_data, year <= 2018),
+  assessment = filter(circ_data, year ==2020) # split by year
+)
+circ_train <- training(circ_split)
+circ_test <- testing(circ_split) 
+
+# cross validation folds
+circ_folds <- group_vfold_cv(data = circ_train, group = county_fips, v = 5)
+
+# recipe
+circ_rec <- recipe (formula = log_circ ~., data = circ_train) |>
+  update_role(county_fips, year, new_role = "id") |>
+  step_impute_median(all_numeric_predictors())
+
+# model and workflow
+circ_spec <- rand_forest(mtry = tune(), min_n = tune(), trees = 500) |>
+  set_engine(engine = "ranger", importance = "permutation") |>
+  set_mode(mode = "regression")
+
+circ_wf <- workflow() |>
+  add_recipe(recipe = circ_rec) |>
+  add_model(spec = circ_spec)
+
+circ_lm_wf <- workflow() |>
+  add_recipe(recipe = circ_rec) |>
+  add_model(spec = linear_reg() |> set_engine(engine = "lm"))
+
+# tuning
+circ_tune <- tune_grid(circ_wf, resamples = circ_folds, grid = 10, metrics = circ_metrics)
+show_best(circ_tune, metric = "rmse")
+
+circ_lm_cv <- fit_resamples(circ_lm_wf, resamples = circ_folds, metrics = circ_metrics)
+collect_metrics(circ_lm_cv)
+
+
+# final fits on 2014-2018, evaluated on 2020
+circ_final_wf <- finalize_workflow(circ_wf, select_best(circ_tune, metric = "rmse"))
+
+circ_final    <- last_fit(circ_final_wf, split = circ_split, metrics = circ_metrics)
+circ_lm_final <- last_fit(circ_lm_wf,    split = circ_split, metrics = circ_metrics)
+
+collect_metrics(circ_final)
+collect_metrics(circ_lm_final)
+
+# testing it against the baselines
+circ_preds <- augment(circ_final) |>
+  select(county_fips, log_circ, rf = .pred) |>
+  left_join(augment(circ_lm_final) |> select(county_fips, lm = .pred), by = "county_fips") |>
+  mutate(mean_only = mean(circ_train$log_circ)) |>
+  left_join(circ_train |> filter(year == 2018) |> select(county_fips, persist = log_circ),
+            by = "county_fips") |>
+  mutate(has_2018 = !is.na(persist)) # copying 2018 only works for counties in the 2018 sample
+
+count(circ_preds, has_2018)
+
+
+# scoring every model on two samples: all 2020 counties, and counties also in 2018 (fair comparison with copying)
+circ_long <- circ_preds |>
+  pivot_longer(c(rf, lm, mean_only, persist), names_to = "model", values_to = ".pred")
+
+circ_long <- bind_rows(
+  circ_long |> filter(model != "persist") |> mutate(sample = "All 2020 counties"),
+  circ_long |> filter(has_2018)           |> mutate(sample = "Counties also in 2018 sample")
+) |>
+  group_by(sample, model)
+
+circ_results <- circ_long |>
+  circ_metrics(truth = log_circ, estimate = .pred) |>
+  select(sample, model, .metric, .estimate) |>
+  pivot_wider(names_from = .metric, values_from = .estimate) |>
+  left_join(
+    circ_long |> summarize(n = n(),
+                           rmse_per_100hh = rmse_vec(expm1(log_circ), expm1(.pred)), # original scale
+                           .groups = "drop"),
+    by = c("sample", "model")
+  ) |>
+  mutate(model = recode(model,
+                        rf        = "Random forest",
+                        lm        = "Linear regression",
+                        mean_only = "Predicting the mean",
+                        persist   = "Copying 2018 circulation")) |>
+  relocate(sample, model, n) |>
+  arrange(sample, rmse)
+
+circ_results
+write_csv(circ_results, "output/table_circ_prediction.csv")
+
+
+# Fig6: model comparison on the 2020 test set (counties also in 2018, so all four models are comparable)
+fig6_data <- circ_results |>
+  filter(sample == "Counties also in 2018 sample") |>
+  mutate(model = fct_reorder(model, rsq_trad))
+
+fig6 <- ggplot(fig6_data, aes(rsq_trad, model)) +
+  geom_vline(xintercept = 0, color = ink_3, linewidth = 0.4) +
+  geom_segment(aes(x = 0, xend = rsq_trad, yend = model), color = "#c9c8c2", linewidth = 0.7) +
+  geom_point(aes(fill = model == "Random forest"), shape = 21, size = 3.8, color = "white", stroke = 0.9) +
+  geom_text(aes(label = sprintf("%.2f", rsq_trad)), hjust = -0.6, size = 3.2, color = ink_2) +
+  scale_fill_manual(values = c(`TRUE` = col_orange, `FALSE` = ink_2), guide = "none") +
+  scale_x_continuous(limits = c(min(0, min(fig6_data$rsq_trad)), 1.05), breaks = seq(0, 1, 0.25)) +
+  labs(
+    title    = "Past circulation predicts 2020 better than demographics",
+    subtitle = "Share of variation in log circulation per 100 households explained in 2020 (R²)",
+    x        = "R² on 2020 test set",
+    y        = NULL,
+    caption  = str_glue("Models trained on 2014-2018. Test set: {comma(sum(circ_preds$has_2018))} counties with a newspaper in both 2018 and 2020.\n",
+                        "Counties with no circulation data or more than 250 copies per 100 households excluded. Alaska and Virginia are excluded.\n{source_note}")
+  ) +
+  theme_pub() +
+  theme(panel.grid.major.y = element_blank())
+
+fig6 # 
+ggsave("output/fig6_circ_model_comparison.png", fig6, width = 8.5, height = 4.6, dpi = 320, bg = "white")
+
+
+# Fig7: predicted vs actual circulation, random forest, 2020
+circ_breaks <- c(1, 5, 10, 25, 50, 100, 250)
+
+fig7 <- ggplot(circ_preds, aes(log_circ, rf)) +
+  geom_abline(slope = 1, intercept = 0, color = ink_3, linetype = "22", linewidth = 0.4) +
+  geom_point(color = col_orange, alpha = 0.35, size = 1.3) +
+  scale_x_continuous(breaks = log1p(circ_breaks), labels = circ_breaks) +
+  scale_y_continuous(breaks = log1p(circ_breaks), labels = circ_breaks) +
+  coord_equal(xlim = log1p(c(1, 260)), ylim = log1p(c(1, 260))) +
+  labs(
+    title    = "The model pulls predictions toward the middle",
+    subtitle = "Random forest, 2020, copies per 100 households (log scale)",
+    x        = "Actual circulation",
+    y        = "Predicted circulation",
+    caption  = str_glue("Dashed line: perfect prediction. Points above the line are over-predicted, points below are under-predicted.\n",
+                        "{comma(nrow(circ_preds))} counties with a newspaper in 2020.\n{source_note}")
+  ) +
+  theme_pub()
+
+
+fig7 # 
+ggsave("output/fig7_circ_pred_vs_actual.png", fig7, width = 7, height = 7, dpi = 320, bg = "white")
+
+
 
 
 

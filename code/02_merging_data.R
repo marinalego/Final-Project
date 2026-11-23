@@ -11,7 +11,8 @@ snap_years <- c(2014, 2016, 2018, 2020)
 drop_fips <- function(fips) str_starts(fips, "02") |  str_starts(fips, "51") | fips == "15005" 
 
 # load clean data 
-news     <- read_csv("data/clean/news_data.csv",     col_types = cols(county_fips = col_character()))
+news     <- read_csv("data/clean/news_data.csv",     col_types = cols(county_fips = col_character())) |>
+  mutate(total_circulation = na_if(total_circulation, 0)) 
 census   <- read_csv("data/clean/census_data.csv",   col_types = cols(county_fips = col_character()))
 election <- read_csv("data/clean/election_data.csv", col_types = cols(county_fips = col_character()))
 
@@ -58,8 +59,8 @@ analysis_data <- census |>
     # outcome 1: at least one newspaper
     has_paper  = factor(if_else(n_papers > 0, "yes", "no"), levels = c("no", "yes")),
     
-    # outcome 2: circulation per 1,000 residents
-    # NA when a county has papers but none of them report circulation (88 county-years)
+    # outcome 2: circulation per 100 households
+    # NA when a county has papers but none of them report circulation 
     circ_per_100hh = total_circ / households * 100,
     
     # flags for data quality

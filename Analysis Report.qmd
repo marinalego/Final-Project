@@ -1,0 +1,59 @@
+---
+title: "Analysis Report"
+format: html
+editor: visual
+---
+
+#1. Research Question and Motivation
+RQ: Can county democraphics predict whether a county has a local newspaper?
+
+#2. Research design
+Predictive design using supervised machine learning. The goal is to predict which counties are or will become news deserts as accurately as possible. The observational county-level panel with four snapshot years. Models learn from earlier years and are judged on a later year they have never seen. 
+
+- Unit of analysis: country x snapshot year
+- Sample: 3,112 counties x 4 years (2014, 2016, 2018, 2020) = 12,448 obs
+- Exclusions: Alaska and Kalawao County, the 2004 snapshot (ACS starts in 2009)
+
+##1. Data and linkage
+- UNC News Deserts Database: Newspaper frequency and circulation
+- Census ACS 5-year (API): Population, income, poverty, race, age, education
+- MEDSL presidential returns: Vote shares, margin, turnout
+- Merged data: The full list ACS countries is the base, so countries without a newspaper are kept as news deserts with zero papers.
+
+##2. Measurement
+Dependent Variable: (1) News desert, (2) log(1 + circulation per 1,000 residents)
+Predictors (19): Size & economy(3), Age(3), Race & nativity(7), Education(2), Politics(3), Measurement(1)
+
+##3. Models
+- Model 1 (Classification): Predict whether a county is a desert
+- Model 2 (Regression): Logistic regression vs. Random Forest (500 trees) 
+OLS vs. random forest vs. median baseline
+
+#3. Descriptive Analysis (visualization)
+- F1. America's News Deserts 
+- F2. Local Newspapers are shrinking faster than they are closing. 
+- F3. Standardized mean differences between deserts and counties with a paper, 2020
+(Deserts are much smaller population, less educated, less white, and somewhat poorer and older.)
+- F4. Where Local Newspapers dissappeared, 2014-2020
+
+#4. Prediction results
+The random forest outperforms logistic regression on every metric. Its PR-AUC is about 9 x random guessing. At the turned cutoff it identifies 61% of 2020 news deserts, and 55% of the counties it flags are actual deserts.
+
+Population size is by far the strongest predictor, more than twice any other variable. Racial composition, age, and education follow at about 5% each.
+
+The random forest explain 44% of the variation. It is clearly better than OLS and the baseline, but most of the variation remains unexplained. 
+
+#5. Conclusion
+County characteristics, above all population size, predict whether a country has a local newspaper well. This let us flag 106 countries at risk of becoming news deserts. Demographics predict how widely papers are read much less well, and partisanship adds little beyond demographics. 
+
+
+
+Comments
+1. circulation 
+2. concept of newspaper (how to make it sum of different newspapers)
+3. feature engineering in selection -> book 
+
+neighbor-based predictor 
+population size -> recode 
+figure out why the model is low explanations -> why we have 44% 
+
