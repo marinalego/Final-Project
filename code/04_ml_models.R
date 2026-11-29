@@ -143,6 +143,12 @@ desert_final <- desert_wf |>
 
 collect_metrics(desert_final)
 
+# Save the selected hyperparameters
+write_csv(
+  select_best(desert_tune, metric = "pr_auc"),
+  "output/desert_rf_best_params.csv"
+)
+
 # testing it against the baseline
 desert_preds <- augment(desert_final) |>
   left_join(df |> filter(year == 2018) |> transmute(county_fips, persistence = as.numeric(desert == "desert")),
@@ -150,6 +156,12 @@ desert_preds <- augment(desert_final) |>
 
 count(desert_preds, desert, persistence)
 pr_auc(desert_preds, truth = desert, persistence)
+
+write_csv(
+  desert_preds |>
+    select(county_fips, year, desert, .pred_desert),
+  "output/desert_rf_predictions_2020.csv"
+)
 
 # Fig5: precision recall curve
 prevalence <- mean(desert_preds$desert == "desert")

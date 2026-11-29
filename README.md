@@ -42,6 +42,25 @@ This section includes the following:
 
 6.  OLS regression of log circulation per 100 households, for counties with at least one paper (2020).
 
+**Model Implementation and 2024 Prediction:** (`05_ml_implementation.R`) 
+In this analysis we extended the random forest classification model developed in 04_ml_models.R to identify counties at high risk of being news deserts in 2024. We reused the selected hyperparameters and refitted the model using all four historical snapshots (2014, 2016, 2018, and 2020). The model was then applied to county-level demographic and electoral characteristics derived from the 2024 ACS 5-year estimates and presidential election returns. Using the 2020 test predictions, we identified screening thresholds of 23% and 17% based on the F1-score and F2-score, respectively. These thresholds were used to group counties into different risk bands and identify high-risk counties. Since actual newspaper status in 2024 is unavailable in our dataset, the results represent predicted probabilities rather than observed outcomes.
+
+This section includes the following:
+
+1. Figure 1: selection of classification thresholds based on precision, recall, F1-score, and F2-score using the 2020 test data.
+
+2. Figure 2: distribution of predicted news desert probabilities in 2024, highlighting counties at or above the 23% screening threshold.
+
+3. Figure 3: number of counties by predicted 2024 risk band, incorporating the F1- and F2-based thresholds.
+
+4. Figure 4: 20 counties with the highest predicted probabilities of being news deserts in 2024.
+
+5. Figure 5: comparison of predicted 2024 news desert probabilities between counties with and without newspapers in 2020.
+
+6. Figure 6: map of predicted news desert probabilities by county in 2024.
+
+All figures and tables are stored in output/prediction_2024/.
+
 # Data sources
 
 - UNC News Deserts database (2004, 2014, 2016, 2018, 2020)
@@ -54,12 +73,14 @@ This section includes the following:
 - code/02_merging_data.R: merges the three clean datasets into analysis_data.csv
 - code/03_descriptive_basic_analysis.R: descriptive tables, figures, and logit/OLS models
 - code/04_ml_models.R: random forest model predicting news deserts
+- code/05_ml_implementation.R: classification threshold selection, model refitting, and 2024 news desert risk prediction and visualization
 - data/clean/: news_data.csv, census_data.csv, election_data.csv, analysis_data.csv
 - output/:
   - results_summary.md: compiles important results and interprets them
   - Descriptive figures: fig1_desert_map.png, fig2_decline.png, fig3_differences.png
   - Model figures: fig4_logit_odds.png
   - Tables and Model Outputs: table_scope_by_year.csv, logit_summary.txt, ols_summary.txt, desert_rf_output.txt
+    - prediction_2024/: figures and tables for classification threshold selection, predicted news desert probabilities, risk bands, and county-level risk visualization in 2024
 - codebooks/: one codebook for each clean dataset
 - final_project.Rproj: RStudio project file
 - .gitignore: files excluded from GitHub
@@ -73,8 +94,9 @@ This section includes the following:
 5.  Run code/02_merging_data.R
 6.  Run code/03_descriptive_basic_analysis.R
 7.  Run code/04_ml_models.R
+8.  Run code/05_ml_implementation.R
 
-Steps 5–7 only read the clean CSVs, so they can be run without a Census API key.
+Steps 5–8 only read the clean CSVs, so they can be run without a Census API key.
 
 # URL to Repo
 
