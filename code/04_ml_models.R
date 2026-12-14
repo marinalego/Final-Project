@@ -184,7 +184,7 @@ fig5 <- desert_preds |>
   annotate("text", x = 0.50, y = 0.62, hjust = 0, size = 3.4, color = col_orange, fontface = "bold",
            label = "Random forest") +
   annotate("text", x = persist_pt$recall - 0.03, y = persist_pt$precision, hjust = 1, size = 3.4,
-           color = ink, frontface = "bold", label = "Copying 2018") +
+           color = ink, fontface = "bold", label = "Copying 2018") +
   scale_x_continuous(labels = percent, limits = c(0, 1)) +
   scale_y_continuous(labels = percent, limits = c(0, 1)) +
   labs(
@@ -204,8 +204,8 @@ ggsave("output/fig5_pr_curve.png", fig5, width = 8.5, height = 6.2, dpi = 320, b
 
 desert_results <- tibble(
   model  = c("Random guessing",
-             "Random forest, cross-validation (new counties)",
-             "Random forest, 2020 test (same counties)",
+             "Random forest, cross-validation",
+             "Random forest, 2020 test",
              "Copying 2018 status"),
   pr_auc = c (prevalence,
               show_best(desert_tune, metric = "pr_auc", n = 1)$mean,
@@ -228,7 +228,7 @@ capture.output(
 
 # random forest for circulation
 # how many copies circulate per 100 households, among counties with at least one newspaper
-# same design as the desert model: trained on 2014-2018, tested on 2020, CV folds grouped by country
+# same design as the desert model: trained on 2014-2018, tested on 2020, CV folds grouped by county
 
 # rsq_trad = 1 - SSE/SST, comparable across all models (rsq is NA for a constant prediction)
 circ_metrics <- metric_set(rsq_trad, rmse, mae)
