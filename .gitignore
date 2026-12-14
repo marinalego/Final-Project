@@ -4,3 +4,5 @@
 .Rproj.user/
 .DS_Store
 .RDataTmp
+/.quarto/
+**/*.quarto_ipynb

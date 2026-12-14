@@ -1,0 +1,12 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    
+website:
+  title: "News Deserts in the United States"
+  
+format: 
+  html:
+    toc: true

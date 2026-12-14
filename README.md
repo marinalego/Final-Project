@@ -76,12 +76,14 @@ All figures and tables are stored in output/05_prediction_2024/.
 - code/05_ml_implementation.R: classification threshold selection, model refitting, and 2024 news desert risk prediction and visualization
 - data/clean/: news_data.csv, census_data.csv, election_data.csv, analysis_data.csv
 - output/:
-  - results_summary.md: compiles important results and interprets them
   - 03_descriptive/ (from 03_descriptive_basic_analysis.R): figs 1-4, table_scope_by_year.csv, logit_summary.txt, ols_summary.txt
   - 04_ml_models/ (from 04_ml_models.R): figs 5-7, table_desert_prediction.csv, table_circ_prediction.csv, desert_rf_output.txt, desert_rf_best_params.csv, desert_rf_predictions_2020.csv
   - 05_prediction_2024/ (from 05_ml_implementation.R): figs 1-6, table_threshold_selection.csv, table_2024_county_probabilities.csv, table_2024_risk_bands.csv
 - codebooks/: one codebook for each clean dataset
+- docs/: rendered website files published on GitHub pages, and assignment files
 - final_project.Rproj: RStudio project file
+- index.qmd: final paper, rendered as a GitHub pages website
+-_quarto.yml: website settings
 - .gitignore: files excluded from GitHub
 
 # Replication Instructions:

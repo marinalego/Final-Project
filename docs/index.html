@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Marina Legorreta, Sieun Sim, Sejin Kim">
+<meta name="dcterms.date" content="2026-12-15">
+
+<title>News Deserts in the United States</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-45431c2918bd31147ddb3fa7038bb99f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-scope-of-the-problem" id="toc-the-scope-of-the-problem" class="nav-link active" data-scroll-target="#the-scope-of-the-problem">1. The scope of the problem</a></li>
+  <li><a href="#who-lives-in-news-deserts" id="toc-who-lives-in-news-deserts" class="nav-link" data-scroll-target="#who-lives-in-news-deserts">2. Who lives in news deserts?</a></li>
+  <li><a href="#which-variables-matter-holding-all-others-constant" id="toc-which-variables-matter-holding-all-others-constant" class="nav-link" data-scroll-target="#which-variables-matter-holding-all-others-constant">3. Which variables matter, holding all others constant?</a></li>
+  <li><a href="#which-variables-are-associated-with-higher-circulation" id="toc-which-variables-are-associated-with-higher-circulation" class="nav-link" data-scroll-target="#which-variables-are-associated-with-higher-circulation">4. Which variables are associated with higher circulation?</a></li>
+  <li><a href="#prediction-can-we-forecast-news-deserts" id="toc-prediction-can-we-forecast-news-deserts" class="nav-link" data-scroll-target="#prediction-can-we-forecast-news-deserts">5. Prediction: can we forecast news deserts?</a>
+  <ul class="collapse">
+  <li><a href="#predicting-news-deserts" id="toc-predicting-news-deserts" class="nav-link" data-scroll-target="#predicting-news-deserts">Predicting news deserts</a></li>
+  <li><a href="#predicting-circulation" id="toc-predicting-circulation" class="nav-link" data-scroll-target="#predicting-circulation">Predicting circulation</a></li>
+  </ul></li>
+  <li><a href="#model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" id="toc-model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" class="nav-link" data-scroll-target="#model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024">6. Model Implementation: Which counties are at high risk of being news deserts in 2024?</a>
+  <ul class="collapse">
+  <li><a href="#classification-threshold-selection" id="toc-classification-threshold-selection" class="nav-link" data-scroll-target="#classification-threshold-selection">Classification threshold selection</a></li>
+  <li><a href="#distribution-of-predicted-news-desert-risk-in-2024" id="toc-distribution-of-predicted-news-desert-risk-in-2024" class="nav-link" data-scroll-target="#distribution-of-predicted-news-desert-risk-in-2024">Distribution of predicted news desert risk in 2024</a></li>
+  <li><a href="#which-counties-have-the-highest-predicted-risk" id="toc-which-counties-have-the-highest-predicted-risk" class="nav-link" data-scroll-target="#which-counties-have-the-highest-predicted-risk">Which counties have the highest predicted risk?</a></li>
+  <li><a href="#how-does-predicted-risk-differ-by-previous-newspaper-status" id="toc-how-does-predicted-risk-differ-by-previous-newspaper-status" class="nav-link" data-scroll-target="#how-does-predicted-risk-differ-by-previous-newspaper-status">How does predicted risk differ by previous newspaper status?</a></li>
+  <li><a href="#geographic-distribution-of-predicted-news-desert-risk" id="toc-geographic-distribution-of-predicted-news-desert-risk" class="nav-link" data-scroll-target="#geographic-distribution-of-predicted-news-desert-risk">Geographic distribution of predicted news desert risk</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">News Deserts in the United States</h1>
+<p class="subtitle lead">Predicting which counties lose local newspapers</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Marina Legorreta, Sieun Sim, Sejin Kim </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 15, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-scope-of-the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="the-scope-of-the-problem">1. The scope of the problem</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>News deserts</th>
+<th>Share of counties</th>
+<th>One paper or none</th>
+<th>Total newspapers</th>
+<th>Average papers per county</th>
+<th>Median papers per county</th>
+<th>Median circulation per 100 households*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2014</td>
+<td>156</td>
+<td>5.2%</td>
+<td>48.1%</td>
+<td>7,720</td>
+<td>2.59</td>
+<td>2</td>
+<td>71.4</td>
+</tr>
+<tr class="even">
+<td>2016</td>
+<td>158</td>
+<td>5.3%</td>
+<td>48.4%</td>
+<td>7,640</td>
+<td>2.56</td>
+<td>2</td>
+<td>72.9</td>
+</tr>
+<tr class="odd">
+<td>2018</td>
+<td>172</td>
+<td>5.8%</td>
+<td>52.1%</td>
+<td>6,944</td>
+<td>2.33</td>
+<td>1</td>
+<td>66.6</td>
+</tr>
+<tr class="even">
+<td>2020</td>
+<td>167</td>
+<td>5.6%</td>
+<td>54.3%</td>
+<td>6,571</td>
+<td>2.21</td>
+<td>1</td>
+<td>64.1</td>
+</tr>
+</tbody>
+</table>
+<p>*Among counties with at least one newspaper. Averages and medians include news deserts as 0.</p>
+<ul>
+<li><p>From 2014 to 2020 the number of newspapers fell 15%, (from an average of 2.6 to 2.2 per county) and typical circulation fell 10%.</p></li>
+<li><p>By 2020, 54% of counties had one newspaper or none, an increase from 48% in 2014. More than half of counties are one closure away from becoming a news desert.</p></li>
+<li><p>The number of news deserts grew more slowly, from 156 to 167. Most counties are losing papers and readers without losing their last paper.</p></li>
+</ul>
+<p><strong>Figure 1.</strong> In 2020, 167 counties had no local newspaper. They are concentrated in the Great Plains, Rocky Mountains, Texas, New Mexico and Georgia. Counties with many papers are mostly large metro areas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="output/03_descriptive/fig1_desert_map.png" class="img-fluid figure-img"></p>
+<figcaption>News desert map</figcaption>
+</figure>
+</div>
+<p><strong>Figure 2.</strong> Since 2004, total circulation has dropped 44%, while the number of weekly papers fell 26% and daily papers 14%. Newspapers are losing readers much faster than they are closing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="output/03_descriptive/fig2_decline.png" class="img-fluid figure-img"></p>
+<figcaption>Newspaper decline</figcaption>
+</figure>
+</div>
+</section>
+<section id="who-lives-in-news-deserts" class="level2">
+<h2 class="anchored" data-anchor-id="who-lives-in-news-deserts">2. Who lives in news deserts?</h2>
+<p><strong>Figure 3.</strong> Comparison of the average news desert with the average county that has at least one paper (2020), one variable at a time, in standard deviations.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="output/03_descriptive/fig3_differences.png" class="img-fluid figure-img"></p>
+<figcaption>Differences between news deserts and other counties</figcaption>
+</figure>
+</div>
+<p>News deserts are:</p>
+<ul>
+<li><p>Much smaller: -1.02 SD in log population, by far the largest difference</p></li>
+<li><p>Less educated: more adults without a high school diploma (0.60), and fewer with bachelor’s (-0.54) and graduate (-0.45) degrees.</p></li>
+<li><p>Poorer: lower median income (-0.50) and higher poverty (0.31).</p></li>
+<li><p>Older: more residents 65 and over (0.35).</p></li>
+<li><p>More diverse: larger share of Hispanic residents (0.40) and smaller share white (-0.41).</p></li>
+<li><p>Less politically engaged and competitive: lower turnout (-0.35), less Democratic (-0.21), and larger electoral margins (0.29).</p></li>
+</ul>
+</section>
+<section id="which-variables-matter-holding-all-others-constant" class="level2">
+<h2 class="anchored" data-anchor-id="which-variables-matter-holding-all-others-constant">3. Which variables matter, holding all others constant?</h2>
+<p>Below is the logistic regression of news deserts on all variables together (n = 2,747 counties). Predictors are standardized so each result is the effect of a 1 SD increase, holding everything else constant. Race and ethnicity are compared with the white share. Median age was left out because it overlaps with the shares under 18 and over 65.</p>
+<p><strong>Figure 4.</strong> Odds ratios with 95% confidence intervals, with below 1 indicating less likely to be a news desert and above 1 more likely. Gray lines and dots indicate not statistically significant, while blue and red show statistical significance.</p>
+<p><img src="output/03_descriptive/fig4_logit_odds.png" class="img-fluid"></p>
+<p><strong>Key results.</strong> Five variables are statistically significant at the 5% level:</p>
+<ol type="1">
+<li><p>Population (log) with an odds ratio of 0.31, so the odds of being a news desert are 69% lower as population increases by 1 SD.</p></li>
+<li><p>Bachelor’s degree with an odds ratio of 0.37, so the odds of being a news desert are 63% lower as the share of adults with a bachelor’s degree increases by 1 SD.</p></li>
+<li><p>Poverty rate with an odds ratio of 0.66, so the odds of being a news desert are 34% lower as the poverty rate increases by 1 SD.</p></li>
+<li><p>No high school diploma with an odds ratio of 1.46, so the odds of being a news desert are 46% higher as the share of adults without a high school diploma increases by 1 SD.</p></li>
+<li><p>Democratic vote share with an odds ratio of 1.66, so the odds of being a news desert are 66% higher as the Democratic two party vote share increases by 1 SD.</p></li>
+</ol>
+<p>Share Asian is marginally significant (p = 0.09), while income, age, Black and Hispanic shares, foreign born, electoral margin and turnout are not significant.</p>
+<p>Interpretation:</p>
+<ul>
+<li>County size and education are the strongest and most consistent patterns: Small, less educated counties are much more likely to be deserts, even compared with counties that would be otherwise similar.</li>
+<li>Race and ethnicity drop down: racial differences in Figure 3 are largely explained by news deserts being small and less educated (racial categories compared against white share).</li>
+<li>Two results flip direction with Figure 3: On average, news deserts are poorer and less Democratic, but among counties that would otherwise be similar, higher poverty predicts fewer deserts and higher Democratic share predicts more. Poverty, income, and education heavily overlap so they should not be read on their own.</li>
+</ul>
+<p>Notes:</p>
+<ul>
+<li>Logistic regression shows associations not causes.</li>
+<li>The 232 counties with missing turnout (under 4,000 residents) are excluded from the analysis, 59 of the 167 news deserts are these counties. As a result, the model describes larger counties.</li>
+</ul>
+<p>Full model summary:</p>
+<pre><code>Call:
+stats::glm(formula = desert ~ ., family = stats::binomial, data = data)
+
+Coefficients:
+                    Estimate Std. Error z value Pr(&gt;|z|)    
+(Intercept)        -3.725127   0.148718 -25.048  &lt; 2e-16 ***
+log_pop            -1.183414   0.206257  -5.738 9.60e-09 ***
+median_hh_inc      -0.071399   0.274379  -0.260   0.7947    
+poverty_rate       -0.410820   0.192113  -2.138   0.0325 *  
+share_under_18     -0.016439   0.136908  -0.120   0.9044    
+share_65_over      -0.124779   0.209563  -0.595   0.5516    
+share_black        -0.121863   0.122027  -0.999   0.3180    
+share_hispanic     -0.002975   0.124571  -0.024   0.9809    
+share_asian         0.247147   0.144450   1.711   0.0871 .  
+share_foreign_born -0.074600   0.171283  -0.436   0.6632    
+share_no_hs         0.377286   0.172762   2.184   0.0290 *  
+share_bach_degree  -0.987543   0.244660  -4.036 5.43e-05 ***
+share_grad_degree   0.232840   0.209106   1.114   0.2655    
+dem_share_2party    0.506250   0.196676   2.574   0.0101 *  
+competitiveness    -0.237517   0.151640  -1.566   0.1173    
+turnout_vap        -0.023796   0.158121  -0.150   0.8804    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 910.70  on 2746  degrees of freedom
+Residual deviance: 785.08  on 2731  degrees of freedom
+  (232 observations deleted due to missingness)
+AIC: 817.08
+
+Number of Fisher Scoring iterations: 7</code></pre>
+</section>
+<section id="which-variables-are-associated-with-higher-circulation" class="level2">
+<h2 class="anchored" data-anchor-id="which-variables-are-associated-with-higher-circulation">4. Which variables are associated with higher circulation?</h2>
+<p>Below is the OLS regression of log circulation per 100 households on all variables for 2020 counties with at least one newspaper (n = 2549). Predictors are standardized, so each result is the effect of a 1 SD increase, holding everything else constant. Circulation is logged because it is right skewed since a few counties have very high circulation, so the log keeps them from driving the results.</p>
+<p><strong>Key results.</strong> Six variables are statistically significant at the 5% level:</p>
+<ol type="1">
+<li><p>Population (log), with a coefficient of -0.31, so as log population increases by 1 SD, circulation per 100 households is 27% lower.</p></li>
+<li><p>Democratic vote share, with a coefficient of 0.19, so as the Democratic two party vote share increases by 1 SD, circulation per 100 households is 20% higher.</p></li>
+<li><p>Share of Black residents, with a coefficient of -0.10, so as the share of Black residents increases by 1 SD, circulation per 100 households is 10% lower.</p></li>
+<li><p>Share of Hispanic residents, with a coefficient of -0.09, so as the share of Hispanic residents increases by 1 SD, circulation per 100 households is 9% lower.</p></li>
+<li><p>Electoral margin, with a coefficient of 0.08, so as the electoral margin increases by 1 SD (becomes less competitive), circulation per 100 households is 8% higher.</p></li>
+<li><p>Median household income, with a coefficient of -0.07, so as the median household income increases by 1 SD, circulation per 100 households is 7% lower.</p></li>
+</ol>
+<p>Education, poverty, age, share of Asian residents, foreign born, and turnout variables were not significant. R-squared = 0.16</p>
+<p>Interpretation:</p>
+<ul>
+<li>Demographics explain little of circulation: the model accounts for only 16% of the differences between counties. Most of the variation comes from factors not in the model.</li>
+<li>Smaller counties are more likely to have no paper at all, but where a paper exists, it reaches more households.</li>
+<li>Education predicts whether a county has a paper, but not how widely it is read.</li>
+<li>Counties with more Black and Hispanic residents have lower circulation, even though race does not predict news deserts, which suggests it might be a gap in reach rather than presence.</li>
+<li>More Democratic and less competitive counties have somewhat higher circulation.</li>
+</ul>
+<p>Notes:</p>
+<ul>
+<li><p>OLS regression shows associations not causes.</p></li>
+<li><p>The 158 counties with missing turnout (under 4,000 residents) are excluded from the analysis. As a result, the model describes larger news deserts.</p></li>
+<li><p>Counties with missing circulation figures or more than 250 copies per 100 households are excluded.</p></li>
+</ul>
+<p>Full model summary:</p>
+<pre><code>Call:
+stats::lm(formula = log_circ ~ ., data = data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.5806 -0.2970  0.0397  0.3628  1.8713 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)         4.087781   0.013761 297.052  &lt; 2e-16 ***
+log_pop            -0.309030   0.022202 -13.919  &lt; 2e-16 ***
+median_hh_inc      -0.069627   0.032644  -2.133 0.033030 *  
+poverty_rate       -0.044907   0.029604  -1.517 0.129405    
+share_under_18      0.012308   0.021578   0.570 0.568476    
+share_65_over       0.027586   0.025296   1.091 0.275584    
+share_black        -0.101702   0.019082  -5.330 1.07e-07 ***
+share_hispanic     -0.090554   0.024404  -3.711 0.000211 ***
+share_asian         0.015030   0.021362   0.704 0.481737    
+share_foreign_born  0.023411   0.030050   0.779 0.436009    
+share_no_hs         0.027034   0.028985   0.933 0.351074    
+share_bach_degree  -0.012571   0.030119  -0.417 0.676437    
+share_grad_degree  -0.001465   0.027914  -0.052 0.958140    
+dem_share_2party    0.186386   0.028998   6.428 1.54e-10 ***
+competitiveness     0.080837   0.020449   3.953 7.92e-05 ***
+turnout_vap        -0.010313   0.023436  -0.440 0.659919    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.6835 on 2533 degrees of freedom
+  (158 observations deleted due to missingness)
+Multiple R-squared:  0.1587,    Adjusted R-squared:  0.1537 
+F-statistic: 31.85 on 15 and 2533 DF,  p-value: &lt; 2.2e-16</code></pre>
+</section>
+<section id="prediction-can-we-forecast-news-deserts" class="level2">
+<h2 class="anchored" data-anchor-id="prediction-can-we-forecast-news-deserts">5. Prediction: can we forecast news deserts?</h2>
+<section id="predicting-news-deserts" class="level3">
+<h3 class="anchored" data-anchor-id="predicting-news-deserts">Predicting news deserts</h3>
+<p>We trained a random forest model (500 trees) on the 2014, 2016, and 2018 snapshots and tested it once on 2020. Model settings (mtry = 6, min_n = 18) were tuned with 5-fold cross validation grouped by county, so the same county never appears in both the training and the validation folds. Missing predictor values were filled with the median inside the recipe. Since only about 6% of counties are news deserts, we evaluate the model with the area under the precision-recall curve rather than accuracy. A model that predicted “no desert” for every county would be 94% accurate but useless.</p>
+<p><strong>Figure 5.</strong> Precision recall curve for the random forest on 2020 data, compared with random guessing and with copying each county’s 2018 status.</p>
+<p><img src="output/04_ml_models/fig5_pr_curve.png" class="img-fluid"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">PR-AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Random guessing</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr class="even">
+<td>Random forest, cross-validation (held-out counties)</td>
+<td style="text-align: right;">0.34</td>
+</tr>
+<tr class="odd">
+<td>Random forest, 2020 test</td>
+<td style="text-align: right;">0.48</td>
+</tr>
+<tr class="even">
+<td>Copying 2018 status</td>
+<td style="text-align: right;">0.81</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key results:</strong></p>
+<ul>
+<li>The random forest performs about 6 to 9 times better than random guessing.</li>
+<li>It scores higher on the 2020 test (0.48) than in cross-validation (0.34), likely because the 2020 counties also appear in the training years, while cross-validation holds out whole counties.</li>
+<li>Population is the most important predictor, followed by Democratic vote share and electoral competitiveness.</li>
+<li>Copying each county’s 2018 status identifies 81% of 2020 news deserts with 79% precision, far better than the random forest. News desert status is very persistent, so past status is the best predictor when it is available. The value of the demographic model is in screening counties without recent newspaper data and in flagging counties that still have a paper but resemble news deserts (Section 6).</li>
+</ul>
+</section>
+<section id="predicting-circulation" class="level3">
+<h3 class="anchored" data-anchor-id="predicting-circulation">Predicting circulation</h3>
+<p>We used the same design to predict circulation per 100 households (logged) for counties with at least one newspaper, comparing a random forest with linear regression, a baseline that predicts the average for every county, and copying each county’s 2018 circulation.</p>
+<p><strong>Figure 6.</strong> Share of variation in log circulation explained on the 2020 test set, for the 2,651 counties with a newspaper in both 2018 and 2020.</p>
+<p><img src="output/04_ml_models/fig6_circ_model_comparison.png" class="img-fluid"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">R-squared (log scale)</th>
+<th style="text-align: right;">RMSE (copies per 100 households)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Predicting the mean</td>
+<td style="text-align: right;">-0.02</td>
+<td style="text-align: right;">48.3</td>
+</tr>
+<tr class="even">
+<td>Linear regression</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">41.1</td>
+</tr>
+<tr class="odd">
+<td>Random forest</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">37.2</td>
+</tr>
+<tr class="even">
+<td>Copying 2018 circulation</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">12.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Figure 7.</strong> Predicted versus actual circulation for the random forest, 2020.</p>
+<p><img src="output/04_ml_models/fig7_circ_pred_vs_actual.png" class="img-fluid"></p>
+<p><strong>Key results:</strong></p>
+<ul>
+<li>The random forest explains 40% of the variation in log circulation, compared with 25% for linear regression, which suggests non-linear relationships or interactions between predictors.</li>
+<li>Its typical prediction error (RMSE) is about 37 copies per 100 households, compared with a 2020 median of 64.</li>
+<li>Figure 7 shows the model pulls predictions toward the middle: it over-predicts counties with very low circulation and under-predicts those with very high circulation.</li>
+<li>As with news deserts, last period’s circulation is a far better predictor (R-squared = 0.92), because circulation changes slowly.</li>
+</ul>
+</section>
+</section>
+<section id="model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" class="level2">
+<h2 class="anchored" data-anchor-id="model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024">6. Model Implementation: Which counties are at high risk of being news deserts in 2024?</h2>
+<p>We extended the random forest classification model by refitting it on all four historical snapshots (2014, 2016, 2018, and 2020), using the hyperparameters selected in the previous analysis. The model was then applied to county-level demographic and electoral characteristics derived from the 2024 ACS 5-year estimates and presidential election returns. Predicted news desert probabilities were generated for 2,971 counties.</p>
+<section id="classification-threshold-selection" class="level3">
+<h3 class="anchored" data-anchor-id="classification-threshold-selection">Classification threshold selection</h3>
+<p><strong>Figure 8.</strong> Precision, recall, F1-score, and F2-score at different classification thresholds using the 2020 test predictions. F1 balances precision and recall equally, while F2 places greater weight on recall.</p>
+<p><img src="output/05_prediction_2024/fig1_threshold_selection.png" class="img-fluid"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">F1-based threshold</th>
+<th style="text-align: right;">F2-based threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Threshold</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">17%</td>
+</tr>
+<tr class="even">
+<td>Precision</td>
+<td style="text-align: right;">46.0%</td>
+<td style="text-align: right;">36.8%</td>
+</tr>
+<tr class="odd">
+<td>Recall</td>
+<td style="text-align: right;">55.7%</td>
+<td style="text-align: right;">62.9%</td>
+</tr>
+<tr class="even">
+<td>F1-score</td>
+<td style="text-align: right;">0.504</td>
+<td style="text-align: right;">0.465</td>
+</tr>
+<tr class="odd">
+<td>F2-score</td>
+<td style="text-align: right;">0.534</td>
+<td style="text-align: right;">0.551</td>
+</tr>
+<tr class="even">
+<td>Counties flagged</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">285</td>
+</tr>
+<tr class="odd">
+<td>True positives</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr class="even">
+<td>False positives</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">180</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key results:</strong></p>
+<ul>
+<li>The F1-score is maximized at a threshold of 23%, which provides the best balance between precision and recall among the thresholds evaluated.</li>
+<li>The F2-score is maximized at a lower threshold of 17%, identifying more actual news deserts at the expense of lower precision.</li>
+<li>Lowering the threshold from 23% to 17% identifies 12 additional actual news deserts but also flags 71 additional counties that have newspapers.</li>
+<li>The 23% threshold is used as the primary screening criterion, while the 17% threshold provides a broader screening criterion when avoiding missed news deserts is a greater priority.</li>
+</ul>
+</section>
+<section id="distribution-of-predicted-news-desert-risk-in-2024" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-predicted-news-desert-risk-in-2024">Distribution of predicted news desert risk in 2024</h3>
+<p><strong>Figure 9.</strong> Distribution of predicted news desert probabilities across 2,971 counties in 2024, highlighting counties at or above the 23% screening threshold.</p>
+<p><img src="output/05_prediction_2024/fig2_probability_distribution.png" class="img-fluid"></p>
+<ul>
+<li>The mean predicted probability is 6.8%, while the median is 3.2%.</li>
+<li>The distribution is strongly right-skewed: most counties have low predicted probabilities, while a relatively small number have substantially higher probabilities.</li>
+<li>At the 23% threshold, 203 counties (6.8%) are flagged as high-risk counties.</li>
+<li>At the 17% threshold, 297 counties (10.0%) are flagged.</li>
+</ul>
+<p><strong>Figure 10.</strong> Counties grouped into four risk bands based on their predicted probabilities of being news deserts in 2024.</p>
+<p><img src="output/05_prediction_2024/fig3_risk_bands.png" class="img-fluid"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Predicted probability</th>
+<th style="text-align: right;">Number of counties</th>
+<th style="text-align: right;">Share of counties</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Below 5%</td>
+<td style="text-align: right;">1,958</td>
+<td style="text-align: right;">65.9%</td>
+</tr>
+<tr class="even">
+<td>5% to below 17%</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">24.1%</td>
+</tr>
+<tr class="odd">
+<td>17% to below 23%</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">3.2%</td>
+</tr>
+<tr class="even">
+<td>23% or above</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">6.8%</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td style="text-align: right;">2,971</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Nearly two-thirds of counties have predicted probabilities below 5%. The two screening thresholds distinguish the 203 highest-priority counties from an additional 94 counties that could be considered for further investigation under a broader screening approach.</p>
+</section>
+<section id="which-counties-have-the-highest-predicted-risk" class="level3">
+<h3 class="anchored" data-anchor-id="which-counties-have-the-highest-predicted-risk">Which counties have the highest predicted risk?</h3>
+<p><strong>Figure 11.</strong> The 20 counties with the highest predicted probabilities of being news deserts in 2024.</p>
+<p><img src="output/05_prediction_2024/fig4_top20_counties.png" class="img-fluid"></p>
+<p>The five counties with the highest predicted probabilities are:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>County</th>
+<th style="text-align: right;">Predicted probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Clark County, ID</td>
+<td style="text-align: right;">87.9%</td>
+</tr>
+<tr class="even">
+<td>Daggett County, UT</td>
+<td style="text-align: right;">78.3%</td>
+</tr>
+<tr class="odd">
+<td>Loup County, NE</td>
+<td style="text-align: right;">75.8%</td>
+</tr>
+<tr class="even">
+<td>Terrell County, TX</td>
+<td style="text-align: right;">75.8%</td>
+</tr>
+<tr class="odd">
+<td>King County, TX</td>
+<td style="text-align: right;">75.1%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>All 20 counties have predicted probabilities above 60%.</li>
+<li>Nine of the 20 highest-risk counties are located in Texas.</li>
+<li>Many of the highest-risk counties are located in the Great Plains and Mountain West, consistent with the geographic patterns observed in the historical data.</li>
+</ul>
+</section>
+<section id="how-does-predicted-risk-differ-by-previous-newspaper-status" class="level3">
+<h3 class="anchored" data-anchor-id="how-does-predicted-risk-differ-by-previous-newspaper-status">How does predicted risk differ by previous newspaper status?</h3>
+<p><strong>Figure 12.</strong> Comparison of predicted 2024 news desert probabilities between counties with and without newspapers in 2020.</p>
+<p><img src="output/05_prediction_2024/fig5_risk_by_2020_status.png" class="img-fluid"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>2020 newspaper status</th>
+<th style="text-align: right;">Had a newspaper</th>
+<th style="text-align: right;">No newspaper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Number of counties</td>
+<td style="text-align: right;">2,805</td>
+<td style="text-align: right;">166</td>
+</tr>
+<tr class="even">
+<td>Mean predicted probability</td>
+<td style="text-align: right;">5.5%</td>
+<td style="text-align: right;">29.4%</td>
+</tr>
+<tr class="odd">
+<td>Median predicted probability</td>
+<td style="text-align: right;">2.9%</td>
+<td style="text-align: right;">24.2%</td>
+</tr>
+<tr class="even">
+<td>Counties flagged at 17%</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr class="odd">
+<td>Counties flagged at 23%</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr class="even">
+<td>Share flagged at 23%</td>
+<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;">52.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key results:</strong></p>
+<ul>
+<li>Counties that were already news deserts in 2020 have substantially higher predicted probabilities in 2024 than counties that had newspapers.</li>
+<li>Of the 203 counties flagged at the 23% threshold, 87 were already news deserts in 2020, while 116 had at least one newspaper.</li>
+<li>These 116 counties are particularly relevant for further investigation because they had newspapers in 2020 but exhibit characteristics associated with a high probability of being news deserts in 2024.</li>
+<li>Historical newspaper status is used only for comparison and is not included as a predictor in the model.</li>
+<li>Only 52.4% of counties that were already news deserts in 2020 are flagged at the 23% threshold.</li>
+<li>Given the likely persistence of news desert status, this highlights a limitation of relying solely on demographic and electoral predictors.</li>
+<li>A complementary screening strategy could retain all 166 previously observed news deserts and add the 116 high-risk counties that had newspapers in 2020, resulting in 282 counties prioritized for further monitoring.</li>
+</ul>
+</section>
+<section id="geographic-distribution-of-predicted-news-desert-risk" class="level3">
+<h3 class="anchored" data-anchor-id="geographic-distribution-of-predicted-news-desert-risk">Geographic distribution of predicted news desert risk</h3>
+<p><strong>Figure 13.</strong> Geographic distribution of predicted news desert probabilities across counties in 2024.</p>
+<p><img src="output/05_prediction_2024/fig6_probability_map.png" class="img-fluid"></p>
+<p>Higher predicted probabilities are concentrated in parts of the Great Plains, Mountain West, Texas, and the Southeast.</p>
+<p>Among the 203 counties flagged at the 23% threshold, Texas has the largest number (51), followed by Georgia (30) and Nebraska (16). Together, these three states account for approximately 48% of all flagged counties.</p>
+<p>The geographic distribution suggests that targeted regional monitoring could complement county-level screening.</p>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li>Demographic and electoral characteristics can be used to identify counties for further investigation even when updated newspaper data are unavailable.</li>
+<li>Different classification thresholds can serve different policy objectives. The 23% threshold provides a more focused screening approach, while the 17% threshold identifies a broader group of potentially vulnerable counties.</li>
+<li>The model identifies both previously observed news deserts and counties that had newspapers in 2020. The latter group may be particularly useful for monitoring potential newspaper losses.</li>
+<li>The predicted probabilities and geographic patterns can help policymakers and organizations prioritize further data collection, monitoring, and potential interventions.</li>
+</ul>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Actual newspaper status in 2024 is unavailable in our dataset, so the 2024 predictions cannot be directly validated.</li>
+<li>The model predicts news desert status rather than the probability of a newspaper closure or a transition into a news desert.</li>
+<li>The classification thresholds are selected using the 2020 test predictions. Their performance may differ when applied to the refitted model and the 2024 data.</li>
+<li>The model uses contemporaneous 2024 demographic and electoral characteristics rather than information available only before 2024.</li>
+<li>Missing predictor values are handled using median imputation. Turnout is missing for 244 counties (8.2%), while median household income, Democratic vote share, and electoral margin each have one missing observation.</li>
+<li>Connecticut is excluded because of changes in county-level geographic boundaries. Alaska, Virginia, and Kalawao County, HI, are also excluded, consistent with the earlier geographic exclusions.</li>
+<li>The predicted probabilities should be interpreted as model-based risk estimates rather than confirmed news desert status or calibrated probabilities.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

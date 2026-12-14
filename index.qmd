@@ -1,4 +1,9 @@
-# Results Summary
+---
+title: "News Deserts in the United States"
+subtitle: "Predicting which counties lose  local newspapers"
+author: "Marina Legorreta, Sieun Sim, Sejin Kim"
+date: "December 15, 2026"
+---
 
 ## 1. The scope of the problem
 
@@ -13,23 +18,23 @@
 
 - From 2014 to 2020 the number of newspapers fell 15%, (from an average of 2.6 to 2.2 per county) and typical circulation fell 10%.
 
-- By 2020, 54% of counties had one newspaper or none, an increase from 48% 2in 2014. More than half of counties are one closure away from becoming a news desert.
+- By 2020, 54% of counties had one newspaper or none, an increase from 48% in 2014. More than half of counties are one closure away from becoming a news desert.
 
 - The number of news deserts grew more slowly, from 156 to 167. Most counties are losing papers and readers without losing their last paper.
 
 **Figure 1.** In 2020, 167 counties had no local newspaper. They are concentrated in the Great Plains, Rocky Mountains, Texas, New Mexico and Georgia. Counties with many papers are mostly large metro areas.
 
-![News desert map](../output/fig1_desert_map.png)
+![News desert map](output/03_descriptive/fig1_desert_map.png)
 
-**Figure 2.** Since 2004, total circulation has fall 44%, while the number of weekly papers fell 26% and daily papers 14%. Newspapers are losing readers much faster than they are closing.
+**Figure 2.** Since 2004, total circulation has dropped 44%, while the number of weekly papers fell 26% and daily papers 14%. Newspapers are losing readers much faster than they are closing.
 
-![Newspaper decline](../output/fig2_decline.png)
+![Newspaper decline](output/03_descriptive/fig2_decline.png)
 
 ## 2. Who lives in news deserts?
 
 **Figure 3.** Comparison of the average news desert with the average county that has at least one paper (2020), one variable at a time, in standard deviations.
 
-![Differences between news deserts and other counties](../output/fig3_differences.png)
+![Differences between news deserts and other counties](output/03_descriptive/fig3_differences.png)
 
 News deserts are:
 
@@ -51,7 +56,7 @@ Below is the logistic regression of news deserts on all variables together (n = 
 
 **Figure 4.** Odds ratios with 95% confidence intervals, with below 1 indicating less likely to be a news desert and above 1 more likely. Gray lines and dots indicate not statistically significant, while blue and red show statistical significance.
 
-![](../output/fig4_logit_odds.png)
+![](output/03_descriptive/fig4_logit_odds.png)
 
 **Key results.** Five variables are statistically significant at the 5% level:
 
@@ -65,7 +70,7 @@ Below is the logistic regression of news deserts on all variables together (n = 
 
 5.  Democratic vote share with an odds ratio of 1.66, so the odds of being a news desert are 66% higher as the Democratic two party vote share increases by 1 SD.
 
-Share Asian is marginally significant (p = 0.09), while income, age, Black and Hispanic shares, foriegn born, electoral margin and turnout are not significant.
+Share Asian is marginally significant (p = 0.09), while income, age, Black and Hispanic shares, foreign born, electoral margin and turnout are not significant.
 
 Interpretation:
 
@@ -76,7 +81,7 @@ Interpretation:
 Notes:
 
 - Logistic regression shows associations not causes.
-- The 232 counties with missing turnout (under 4,000 residents) are excluded from the analysis, 59 of the 167 news deserts are these counties. As a result, the model describes larger news deserts.
+- The 232 counties with missing turnout (under 4,000 residents) are excluded from the analysis, 59 of the 167 news deserts are these counties. As a result, the model describes larger counties.
 
 Full model summary:
 
@@ -117,33 +122,39 @@ Number of Fisher Scoring iterations: 7
 
 ## 4. Which variables are associated with higher circulation?
 
-Below is the OLS regression of log circulation per 100 households on all variables for 2020 counties with at least one newspaper (n = [n]). Predictors are standardized, so each result is the effect of a 1 SD increase, holding everything else constant. Circulation is logged because it is right skewed since a few counties have very high circulation, so the log keeps them from driving the results.
+Below is the OLS regression of log circulation per 100 households on all variables for 2020 counties with at least one newspaper (n = 2549). Predictors are standardized, so each result is the effect of a 1 SD increase, holding everything else constant. Circulation is logged because it is right skewed since a few counties have very high circulation, so the log keeps them from driving the results.
 
 **Key results.** Six variables are statistically significant at the 5% level:
 
 1.  Population (log), with a coefficient of -0.31, so as log population increases by 1 SD, circulation per 100 households is 27% lower.
 
-2.  Democratic vote share, with a coefficient of 0.19, so as the Democratic two party vote share increases by 1 SD, circulation per 100 households is 19% higher.
+2.  Democratic vote share, with a coefficient of 0.19, so as the Democratic two party vote share increases by 1 SD, circulation per 100 households is 20% higher.
 
 3.  Share of Black residents, with a coefficient of -0.10, so as the share of Black residents increases by 1 SD, circulation per 100 households is 10% lower.
 
 4.  Share of Hispanic residents, with a coefficient of -0.09, so as the share of Hispanic residents increases by 1 SD, circulation per 100 households is 9% lower.
 
-5.  Electoral margin, with a coefficient of 0.08, so as the electoral margin increases increases by 1 SD (becomes less competitive), circulation per 100 households is 8% higher.
+5.  Electoral margin, with a coefficient of 0.08, so as the electoral margin increases by 1 SD (becomes less competitive), circulation per 100 households is 8% higher.
 
-6.  Median household income, with a coefficient of -0.07, so as the median household income increases increases by 1 SD, circulation per 100 households is 7% lower.
+6.  Median household income, with a coefficient of -0.07, so as the median household income increases by 1 SD, circulation per 100 households is 7% lower.
 
 Education, poverty, age, share of Asian residents, foreign born, and turnout variables were not significant. R-squared = 0.16
 
 Interpretation:
 
 - Demographics explain little of circulation: the model accounts for only 16% of the differences between counties. Most of the variation comes from factors not in the model.
-- Smaller counties are more likely to have no paper at all, but where a paper exists , it reaches more households.\
+- Smaller counties are more likely to have no paper at all, but where a paper exists, it reaches more households.
 - Education predicts whether a county has a paper, but not how widely it is read.
 - Counties with more Black and Hispanic residents have lower circulation, even though race does not predict news deserts, which suggests it might be a gap in reach rather than presence.
 - More Democratic and less competitive counties have somewhat higher circulation.
 
-Notes: - OLS regression shows associations not causes. - The 158 counties with missing turnout (under 4,000 residents) are excluded from the analysis, 59 of the 167 news deserts are these counties. As a result, the model describes larger news deserts. - Counties with missing circulation figures or more than 250 copies per 100 households are excluded.
+Notes: 
+
+- OLS regression shows associations not causes. 
+
+- The 158 counties with missing turnout (under 4,000 residents) are excluded from the analysis. As a result, the model describes larger news deserts.
+
+- Counties with missing circulation figures or more than 250 copies per 100 households are excluded.
 
 Full model summary:
 
@@ -182,10 +193,55 @@ Multiple R-squared:  0.1587,    Adjusted R-squared:  0.1537
 F-statistic: 31.85 on 15 and 2533 DF,  p-value: < 2.2e-16
 ```
 
-## 5. Prediction: can we forcast news deserts? 
+## 5. Prediction: can we forecast news deserts? 
 
-Below s a random forest trained on 2014, 2016, 2018 snapshot and rest once on 2020. Model settings were tuned with 5-fold cross validation grouped by county, so the same county 
+### Predicting news deserts 
 
+We trained a random forest model (500 trees) on the 2014, 2016, and 2018 snapshots and tested it once on 2020. Model settings (mtry = 6, min_n = 18) were tuned with 5-fold cross validation grouped by county, so the same county never appears in both the training and the validation folds. Missing predictor values were filled with the median inside the recipe. Since only about 6% of counties are news deserts, we evaluate the model with the area under the precision-recall curve rather than accuracy. A model that predicted "no desert" for every county would be 94% accurate but useless.
+
+**Figure 5.** Precision recall curve for the random forest on 2020 data, compared with random guessing and with copying each county's 2018 status. 
+
+![](output/04_ml_models/fig5_pr_curve.png)
+
+| Model | PR-AUC |
+|---|---:|
+| Random guessing | 0.06 |
+| Random forest, cross-validation (held-out counties) | 0.34 |
+| Random forest, 2020 test | 0.48 |
+| Copying 2018 status | 0.81 |
+
+**Key results:**
+
+- The random forest performs about 6 to 9 times better than random guessing.
+- It scores higher on the 2020 test (0.48) than in cross-validation (0.34), likely because the 2020 counties also appear in the training years, while cross-validation holds out whole counties.
+- Population is the most important predictor, followed by Democratic vote share and electoral competitiveness.
+- Copying each county's 2018 status identifies 81% of 2020 news deserts with 79% precision, far better than the random forest. News desert status is very persistent, so past status is the best predictor when it is available. The value of the demographic model is in screening counties without recent newspaper data and in flagging counties that still have a paper but resemble news deserts (Section 6).
+
+### Predicting circulation
+
+We used the same design to predict circulation per 100 households (logged) for counties with at least one newspaper, comparing a random forest with linear regression, a baseline that predicts the average for every county, and copying each county's 2018 circulation.
+
+**Figure 6.** Share of variation in log circulation explained on the 2020 test set, for the 2,651 counties with a newspaper in both 2018 and 2020.
+
+![](output/04_ml_models/fig6_circ_model_comparison.png)
+
+| Model | R-squared (log scale) | RMSE (copies per 100 households) |
+|---|---:|---:|
+| Predicting the mean | -0.02 | 48.3 |
+| Linear regression | 0.25 | 41.1 |
+| Random forest | 0.40 | 37.2 |
+| Copying 2018 circulation | 0.92 | 12.6 |
+
+**Figure 7.** Predicted versus actual circulation for the random forest, 2020.
+
+![](output/04_ml_models/fig7_circ_pred_vs_actual.png)
+
+**Key results:**
+
+- The random forest explains 40% of the variation in log circulation, compared with 25% for linear regression, which suggests non-linear relationships or interactions between predictors.
+- Its typical prediction error (RMSE) is about 37 copies per 100 households, compared with a 2020 median of 64.
+- Figure 7 shows the model pulls predictions toward the middle: it over-predicts counties with very low circulation and under-predicts those with very high circulation.
+- As with news deserts, last period's circulation is a far better predictor (R-squared = 0.92), because circulation changes slowly.
 
 ## 6. Model Implementation: Which counties are at high risk of being news deserts in 2024?
 
@@ -193,9 +249,9 @@ We extended the random forest classification model by refitting it on all four h
 
 ### Classification threshold selection
 
-**Figure 1.** Precision, recall, F1-score, and F2-score at different classification thresholds using the 2020 test predictions. F1 balances precision and recall equally, while F2 places greater weight on recall.
+**Figure 8.** Precision, recall, F1-score, and F2-score at different classification thresholds using the 2020 test predictions. F1 balances precision and recall equally, while F2 places greater weight on recall.
 
-![](prediction_2024/fig1_threshold_selection.png)
+![](output/05_prediction_2024/fig1_threshold_selection.png)
 
 | Metric | F1-based threshold | F2-based threshold |
 |---|---:|---:|
@@ -217,18 +273,18 @@ We extended the random forest classification model by refitting it on all four h
 
 ### Distribution of predicted news desert risk in 2024
 
-**Figure 2.** Distribution of predicted news desert probabilities across 2,971 counties in 2024, highlighting counties at or above the 23% screening threshold.
+**Figure 9.** Distribution of predicted news desert probabilities across 2,971 counties in 2024, highlighting counties at or above the 23% screening threshold.
 
-![](prediction_2024/fig2_probability_distribution.png)
+![](output/05_prediction_2024/fig2_probability_distribution.png)
 
 - The mean predicted probability is 6.8%, while the median is 3.2%.
 - The distribution is strongly right-skewed: most counties have low predicted probabilities, while a relatively small number have substantially higher probabilities.
 - At the 23% threshold, 203 counties (6.8%) are flagged as high-risk counties.
 - At the 17% threshold, 297 counties (10.0%) are flagged.
 
-**Figure 3.** Counties grouped into four risk bands based on their predicted probabilities of being news deserts in 2024.
+**Figure 10.** Counties grouped into four risk bands based on their predicted probabilities of being news deserts in 2024.
 
-![](prediction_2024/fig3_risk_bands.png)
+![](output/05_prediction_2024/fig3_risk_bands.png)
 
 | Predicted probability | Number of counties | Share of counties |
 |---|---:|---:|
@@ -242,9 +298,9 @@ Nearly two-thirds of counties have predicted probabilities below 5%. The two scr
 
 ### Which counties have the highest predicted risk?
 
-**Figure 4.** The 20 counties with the highest predicted probabilities of being news deserts in 2024.
+**Figure 11.** The 20 counties with the highest predicted probabilities of being news deserts in 2024.
 
-![](prediction_2024/fig4_top20_counties.png)
+![](output/05_prediction_2024/fig4_top20_counties.png)
 
 The five counties with the highest predicted probabilities are:
 
@@ -262,9 +318,9 @@ The five counties with the highest predicted probabilities are:
 
 ### How does predicted risk differ by previous newspaper status?
 
-**Figure 5.** Comparison of predicted 2024 news desert probabilities between counties with and without newspapers in 2020.
+**Figure 12.** Comparison of predicted 2024 news desert probabilities between counties with and without newspapers in 2020.
 
-![](prediction_2024/fig5_risk_by_2020_status.png)
+![](output/05_prediction_2024/fig5_risk_by_2020_status.png)
 
 | 2020 newspaper status | Had a newspaper | No newspaper |
 |---|---:|---:|
@@ -287,9 +343,9 @@ The five counties with the highest predicted probabilities are:
 
 ### Geographic distribution of predicted news desert risk
 
-**Figure 6.** Geographic distribution of predicted news desert probabilities across counties in 2024.
+**Figure 13.** Geographic distribution of predicted news desert probabilities across counties in 2024.
 
-![](prediction_2024/fig6_probability_map.png)
+![](output/05_prediction_2024/fig6_probability_map.png)
 
 Higher predicted probabilities are concentrated in parts of the Great Plains, Mountain West, Texas, and the Southeast.
 
