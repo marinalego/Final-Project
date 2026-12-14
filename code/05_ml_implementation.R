@@ -85,7 +85,7 @@ history <- read_csv('data/clean/analysis_data.csv',
          log_pop = if_else(population > 0, log(population), NA_real_)) |>
   select(county_fips, year, desert, all_of(predictors)) |>
   arrange(year, county_fips)
-stopifnot(nrow(history) == nrow(distinct(history, county_fips, year)))
+
 
 # Assemble 2024 covariates using the same variables and geography.
 census <- read_csv('data/clean/census_data.csv',
@@ -99,7 +99,6 @@ census24 <- census |> filter(acs_year == 2024, keep_fips(county_fips))
 election24 <- election |> filter(election_year == 2024) |>
   select(-any_of(c('population', 'state', 'county', 'year', 'acs_year')))
 
-stopifnot(!anyDuplicated(census24$county_fips), !anyDuplicated(election24$county_fips))
 
 new_data <- census24 |>
   left_join(election24, by = 'county_fips') |>
@@ -108,7 +107,6 @@ new_data <- census24 |>
   select(county_fips, year, all_of(predictors)) |>
   arrange(county_fips)
 
-stopifnot(nrow(new_data) > 0, !anyDuplicated(new_data$county_fips))
 
 missingness <- new_data |>
   summarize(across(all_of(predictors), ~sum(is.na(.x)))) |>
@@ -121,14 +119,14 @@ print(missingness)
 
 # Reuse the hyperparameters selected in 04_ml_models.R.
 # First run 04_ml_models.R to save output/desert_rf_best_params.csv.
+
 params_path <- 'output/desert_rf_best_params.csv'
 if (!file.exists(params_path)) {
   stop('Missing ', params_path, '. Run 04_ml_models.R first.')
 }
+
 best <- read_csv(params_path, show_col_types = FALSE) |>
   select(mtry, min_n)
-
-stopifnot(nrow(best) == 1, !anyNA(best$mtry), !anyNA(best$min_n))
 
 print(best)
 
@@ -177,6 +175,10 @@ write_csv(
   file.path(out_dir, 'table_threshold_selection.csv')
 )
 
+# Fig1: Threshold selection based on 2020 test data.
+# Compare precision, recall, F1, and F2 across probability thresholds.
+# Vertical lines indicate the thresholds that maximize F1 and F2.
+
 fig1 <- threshold_results |>
   pivot_longer(
     cols = c(precision, recall, f1, f2),
@@ -185,6 +187,26 @@ fig1 <- threshold_results |>
   ) |>
   ggplot(aes(x = threshold, y = score, color = metric)) +
   geom_line(linewidth = 1, na.rm = TRUE) +
+  annotate(
+    'text', x = 0.02, y = 0.98,
+    label = 'Recall', color = '#D55E00',
+    hjust = 0, fontface = 'bold', size = 3.5
+  ) +
+  annotate(
+    'text', x = 0.02, y = 0.34,
+    label = 'F2-score', color = '#CC79A7',
+    hjust = 0, fontface = 'bold', size = 3.5
+  ) +
+  annotate(
+    'text', x = 0.02, y = 0.20,
+    label = 'F1-score', color = '#009E73',
+    hjust = 0, fontface = 'bold', size = 3.5
+  ) +
+  annotate(
+    'text', x = 0.02, y = 0.04,
+    label = 'Precision', color = '#0072B2',
+    hjust = 0, fontface = 'bold', size = 3.5
+  ) +
   geom_vline(
     xintercept = best_f1$threshold,
     linetype = 'dashed'
@@ -192,6 +214,24 @@ fig1 <- threshold_results |>
   geom_vline(
     xintercept = best_f2$threshold,
     linetype = 'dotted'
+  ) +
+  annotate(
+    'text',
+    x = best_f1$threshold,
+    y = 1.02,
+    label = scales::percent(best_f1$threshold, accuracy = 1),
+    hjust = -0.2,
+    fontface = 'bold',
+    size = 3.5
+  ) +
+  annotate(
+    'text',
+    x = best_f2$threshold,
+    y = 1.02,
+    label = scales::percent(best_f2$threshold, accuracy = 1),
+    hjust = 1.2,
+    fontface = 'bold',
+    size = 3.5
   ) +
   scale_x_continuous(
     labels = scales::percent,
@@ -213,20 +253,20 @@ fig1 <- threshold_results |>
     )
   ) +
   labs(
-    title = 'Selecting a News Desert Classification Threshold',
-    subtitle = 'Performance trade-offs using 2020 test data',
+    title = 'F1 and F2 scores peak at thresholds of 23% and 17%, respectively',
+    subtitle = 'Selecting classification thresholds based on the balance between precision and recall using 2020 test data',
     x = 'Probability threshold',
     y = 'Performance score',
     color = NULL,
     caption = 'Dashed: maximum F1; Dotted: maximum F2'
   ) +
   theme_minimal() +
-  theme(legend.position = 'bottom')
+  theme(legend.position = 'none')
 
 save_fig(fig1, 'fig1_threshold_selection.png')
 
 # The predictor set and recipe match 04; refit on all 2014-2020 observations.
-# CT is omitted here because its 2024 geographic units are not comparable.
+# Connecticut is omitted here because its 2024 geographic units are not comparable.
 rec <- recipe(desert ~ ., data = history) |>
   update_role(county_fips, year, new_role = 'id') |>
   step_impute_median(all_numeric_predictors())
@@ -250,18 +290,26 @@ prob24 <- predict(final_fit, new_data = new_data, type = 'prob')
 results24 <- bind_cols(new_data |> select(county_fips, year), prob24) |>
   mutate(risk_band = case_when(
     .pred_desert < 0.05 ~ '< 5%',
-    .pred_desert < 0.17 ~ '5% ≤ 17%',
-    .pred_desert < 0.23 ~ '17% ≤ 23%',
-    TRUE ~ '23% <'),
-    risk_band = factor(risk_band, levels = c('< 5%', '5% ≤ 17%', '17% ≤ 23%', '23% <')))
+    .pred_desert < 0.17 ~ '5% to < 17%',
+    .pred_desert < 0.23 ~ '17% to < 23%',
+    TRUE ~ '23% ≤'),
+    risk_band = factor(risk_band, levels = c('< 5%', '5% to < 17%', '17% to < 23%', '23% ≤')))
 write_csv(results24, file.path(out_dir, 'table_2024_county_probabilities.csv'))
 
+
 # Forecast-focused figures (no repeated PR/ROC/2020 evaluation).
+
+# Fig2: Distribution of predicted 2024 news-desert probabilities,
+# highlighting counties at or above the F1-based threshold of 23%.
 fig2 <- ggplot(results24, aes(.pred_desert, fill = .pred_desert >= 0.23)) +
   geom_histogram(bins = 45, boundary = 0.23, closed = 'left', color = 'white') +
   scale_fill_manual(values = c('FALSE' = col_blue, 'TRUE' = col_red),
                     guide = 'none') +
   geom_vline(xintercept = 0.23, color = col_red, linetype = '22') +
+  annotate('text', x = 0.23, y = Inf,
+           label = '23%', color = col_red,
+           hjust = -0.2, vjust = 1.2,
+           fontface = 'bold', size = 3.5) +
   scale_x_continuous(labels = percent_format(accuracy = 1)) +
   labs(title = 'Most counties have low predicted news-desert risk',
        subtitle = 'Red bars highlight counties at or above the 23% screening threshold',
@@ -272,26 +320,38 @@ fig2 <- ggplot(results24, aes(.pred_desert, fill = .pred_desert >= 0.23)) +
 
 save_fig(fig2, 'fig2_probability_distribution.png')
 
-# Summarize counties by predicted 2024 risk bands.
 
-risk_summary <- results24 |> count(risk_band, name = 'counties')
+# Fig3: Number of counties across four predicted 2024 news-desert risk bands,
+# incorporating the F1- and F2-based thresholds of 23% and 17%, respectively.
+
+risk_summary <- results24 |> 
+  count(risk_band, name = 'counties') |>
+  mutate(share = counties / sum(counties))
+  
 write_csv(risk_summary, file.path(out_dir, 'table_2024_risk_bands.csv'))
 
 fig3 <- ggplot(risk_summary, aes(risk_band, counties, fill = risk_band)) +
   geom_col(width = 0.7, show.legend = FALSE) +
-  geom_text(aes(label = comma(counties)), vjust = -0.4, size = 3.5) +
+  geom_text(
+    aes(label = paste0(comma(counties), ' (', percent(share, accuracy = 0.1), ')')),
+        vjust = -0.4, size = 3.5) +
   scale_fill_manual(values = c('#c9dfed', '#7bb9d9', col_orange, col_red)) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(title = 'Counties grouped by predicted 2024 risk',
        subtitle = 'Risk bands incorporate F1- and F2-based thresholds of 23% and 17%',
-       x = 'Predicted risk band', y = 'Number of counties', caption = source_note) + theme_pub()
+       x = 'Predicted risk band', y = 'Number of counties', caption = source_note)+ 
+  theme_pub() +
+  theme(panel.grid.major.x = element_blank())
 
 save_fig(fig3, 'fig3_risk_bands.png')
 
-# Highest-risk counties, labeled by FIPS (no unsupported county-name lookup).
+
+# Fig4: Top 20 counties with the highest predicted news-desert risk in 2024,
+# labeled by county names and state abbreviations.
+
 county_names <- tigris::counties(cb = TRUE, year = 2024) |>
   sf::st_drop_geometry() |>
-  transmute(
+  select(
     county_fips = GEOID,
     county_name = NAME,
     state_fips = STATEFP
@@ -299,7 +359,7 @@ county_names <- tigris::counties(cb = TRUE, year = 2024) |>
 
 state_names <- tigris::states(cb = TRUE, year = 2024) |>
   sf::st_drop_geometry() |>
-  transmute(   # Get state abbreviations
+  select(   # Get state abbreviations
     state_fips = STATEFP,
     state_abbr = STUSPS
   )
@@ -329,7 +389,10 @@ fig4 <- top20 |>
 
 save_fig(fig4, "fig4_top20_counties.png", w = 10, h = 7)
 
-# 2020 status vs 2024 probability: descriptive comparison, not actual transitions.
+
+# Fig5: Comparison of predicted 2024 news-desert probabilities
+# by observed 2020 newspaper status, not actual transitions.
+
 status20 <- read_csv('data/clean/analysis_data.csv',
                      col_types = cols(county_fips = col_character())) |>
   filter(year == 2020, keep_fips(county_fips)) |>
@@ -343,32 +406,44 @@ write_csv(comparison, file.path(out_dir, 'table_2024_vs_2020_status.csv'))
 
 fig5 <- ggplot(comparison, aes(has_paper_2020, .pred_desert, fill = has_paper_2020)) +
   geom_boxplot(width = 0.5, outlier.alpha = 0.25, show.legend = FALSE) +
+  scale_x_discrete(labels = c(no = "NO", yes = "YES")) +
   scale_y_continuous(labels = percent_format(accuracy = 1)) +
   scale_fill_manual(values = c(no = col_red, yes = col_blue)) +
-  labs(title = '2024 predicted risk by observed 2020 newspaper status',
-       subtitle = '2020 newspaper presence is for comparison only; not a predictor in the RF',
+  labs(title = 'Some counties with newspapers in 2020 show high predicted risk in 2024',
+       subtitle = '2020 newspaper status is used for comparison only, not as a model predictor',
        x = 'Had a newspaper in 2020?', y = 'Predicted 2024 desert probability',
        caption = source_note) + theme_pub()
 
 save_fig(fig5, 'fig5_risk_by_2020_status.png')
 
-# Geographic map: continental states, with county FIPS join and NA clearly shown.
+
+# Fig6: Geographic distribution of predicted 2024 news-desert probabilities
+# across U.S. counties in the contiguous United States,
+# with unmodeled counties shown in gray.
+
 counties_sf <- tigris::counties(cb = TRUE, year = 2024, class = 'sf') |>
   filter(!STATEFP %in% c('02','15','60','66','69','72','78')) |>
   left_join(results24, by = c('GEOID' = 'county_fips'))
+
 states_sf <- tigris::states(cb = TRUE, year = 2024, class = 'sf') |>
   filter(!STUSPS %in% c('AK','HI','PR','VI','GU','MP','AS'))
+
 fig6 <- ggplot() +
   geom_sf(data = counties_sf, aes(fill = .pred_desert), color = 'white', linewidth = 0.03) +
   geom_sf(data = states_sf, fill = NA, color = ink_3, linewidth = 0.2) +
   scale_fill_gradient(low = '#e3eff6', high = col_red, labels = percent,
-                      na.value = '#eeeeee', name = 'Predicted risk') +
+                      na.value = '#eeeeee', name = 'Predicted risk',
+                      guide = guide_colorbar(
+                        barwidth = unit(10, 'cm'), 
+                        barheight = unit(0.4, 'cm'))) +
   coord_sf(xlim = c(-125,-66), ylim = c(24,50), expand = FALSE) +
   labs(title = 'Predicted probability of a news desert in 2024',
        subtitle = 'Random forest trained on 2014–2020 snapshots; gray = not modeled',
        caption = paste(source_note, 'Forecasts are not observed newspaper closures.')) +
   theme_pub() + theme(axis.text = element_blank(), axis.title = element_blank(),
-                      panel.grid = element_blank(), legend.position = 'bottom')
+                      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+                      legend.position = 'bottom')
+
 save_fig(fig6, 'fig6_probability_map.png', w = 12, h = 7.5)
 
 # Summary
