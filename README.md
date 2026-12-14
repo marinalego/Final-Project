@@ -59,7 +59,7 @@ This section includes the following:
 
 6. Figure 6: map of predicted news desert probabilities by county in 2024.
 
-All figures and tables are stored in output/prediction_2024/.
+All figures and tables are stored in output/05_prediction_2024/.
 
 # Data sources
 
@@ -77,10 +77,9 @@ All figures and tables are stored in output/prediction_2024/.
 - data/clean/: news_data.csv, census_data.csv, election_data.csv, analysis_data.csv
 - output/:
   - results_summary.md: compiles important results and interprets them
-  - Descriptive figures: fig1_desert_map.png, fig2_decline.png, fig3_differences.png
-  - Model figures: fig4_logit_odds.png
-  - Tables and Model Outputs: table_scope_by_year.csv, logit_summary.txt, ols_summary.txt, desert_rf_output.txt
-    - prediction_2024/: figures and tables for classification threshold selection, predicted news desert probabilities, risk bands, and county-level risk visualization in 2024
+  - 03_descriptive/ (from 03_descriptive_basic_analysis.R): figs 1-4, table_scope_by_year.csv, logit_summary.txt, ols_summary.txt
+  - 04_ml_models/ (from 04_ml_models.R): figs 5-7, table_desert_prediction.csv, table_circ_prediction.csv, desert_rf_output.txt, desert_rf_best_params.csv, desert_rf_predictions_2020.csv
+  - 05_prediction_2024/ (from 05_ml_implementation.R): figs 1-6, table_threshold_selection.csv, table_2024_county_probabilities.csv, table_2024_risk_bands.csv
 - codebooks/: one codebook for each clean dataset
 - final_project.Rproj: RStudio project file
 - .gitignore: files excluded from GitHub
@@ -88,7 +87,7 @@ All figures and tables are stored in output/prediction_2024/.
 # Replication Instructions:
 
 1.  Download repository and open the Rproj file
-2.  Install packages: tidyverse, tidycensus, httr, jsonlite, dotenv, scales, tigris, sf, tidymodels
+2.  Install packages: tidyverse, tidycensus, httr, jsonlite, dotenv, scales, tigris, sf, tidymodels, probably, vip, ranger
 3.  Create a .env file in the main folder with your Census API Key: census_api_key=YOURKEY
 4.  Run code/01_cleaning_data.R
 5.  Run code/02_merging_data.R

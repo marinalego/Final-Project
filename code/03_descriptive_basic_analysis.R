@@ -7,7 +7,7 @@ options(tigris_use_cache = TRUE)
 tidymodels_prefer()
 
 set.seed(8009)
-dir.create("output", showWarnings = FALSE)
+dir.create("output/03_descriptive", recursive = TRUE, showWarnings = FALSE)
 
 # loading data
 df <- read_csv("data/clean/analysis_data.csv", col_types = cols(county_fips = col_character())) |>
@@ -85,7 +85,7 @@ scope_table <- df |>
 
 
 scope_table
-write_csv(scope_table, "output/table_scope_by_year.csv")
+write_csv(scope_table, "output/03_descriptive/table_scope_by_year.csv")
 
 
 
@@ -139,7 +139,7 @@ fig1 <- ggplot() +
   theme(legend.title = element_text(color = ink_2, size = rel(0.85)))
 
 fig1
-ggsave("output/fig1_desert_map.png", fig1, width = 10, height = 7, dpi = 320, bg = "white")
+ggsave("output/03_descriptive/fig1_desert_map.png", fig1, width = 10, height = 7, dpi = 320, bg = "white")
 
 
 
@@ -187,7 +187,7 @@ fig2 <- ggplot(trend, aes(year, index, color = series)) +
   theme(panel.grid.major.x = element_blank())
 
 fig2
-ggsave("output/fig2_decline.png", fig2, width = 8.5, height = 5.2, dpi = 320, bg = "white")
+ggsave("output/03_descriptive/fig2_decline.png", fig2, width = 8.5, height = 5.2, dpi = 320, bg = "white")
 
 
 
@@ -255,7 +255,7 @@ fig3 <- ggplot(smd, aes(diff, label)) +
   theme(panel.grid.major.y = element_blank())
 
 fig3
-ggsave("output/fig3_differences.png", fig3, width = 8.5, height = 6.2, dpi = 320, bg = "white")
+ggsave("output/03_descriptive/fig3_differences.png", fig3, width = 8.5, height = 6.2, dpi = 320, bg = "white")
 
 
 
@@ -288,7 +288,7 @@ logit_fit <- logistic_reg() |>
 logit_summary <- summary(extract_fit_engine(logit_fit))
 
 logit_summary
-capture.output(logit_summary, file = "output/logit_summary.txt")
+capture.output(logit_summary, file = "output/03_descriptive/logit_summary.txt")
 
 
 logit_coefs <- tidy(logit_fit, conf.int = TRUE, exponentiate = TRUE)
@@ -338,7 +338,7 @@ fig4 <- ggplot(coef_plot_data, aes(y = label)) +
   theme(panel.grid.major.y = element_blank())
 
 fig4
-ggsave("output/fig4_logit_odds.png", fig4, width = 8.5, height = 6.2, dpi = 320, bg = "white")
+ggsave("output/03_descriptive/fig4_logit_odds.png", fig4, width = 8.5, height = 6.2, dpi = 320, bg = "white")
 
 
 
@@ -360,5 +360,5 @@ ols_summary <- linear_reg() |>
 
 
 ols_summary
-capture.output(ols_summary, file = "output/ols_summary.txt")
+capture.output(ols_summary, file = "output/03_descriptive/ols_summary.txt")
 

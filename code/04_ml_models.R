@@ -7,7 +7,7 @@ tidymodels_prefer()
 
 
 set.seed(8009)
-dir.create("output", showWarnings = FALSE)
+dir.create("output/04_ml_models", recursive = TRUE, showWarnings = FALSE)
 
 # loading data
 df <- read_csv("data/clean/analysis_data.csv", col_types = cols(county_fips = col_character())) |>
@@ -146,7 +146,7 @@ collect_metrics(desert_final)
 # Save the selected hyperparameters
 write_csv(
   select_best(desert_tune, metric = "pr_auc"),
-  "output/desert_rf_best_params.csv"
+  "output/04_ml_models/desert_rf_best_params.csv"
 )
 
 # testing it against the baseline
@@ -160,7 +160,7 @@ pr_auc(desert_preds, truth = desert, persistence)
 write_csv(
   desert_preds |>
     select(county_fips, year, desert, .pred_desert),
-  "output/desert_rf_predictions_2020.csv"
+  "output/04_ml_models/desert_rf_predictions_2020.csv"
 )
 
 # Fig5: precision recall curve
@@ -199,7 +199,7 @@ fig5 <- desert_preds |>
   
 
 fig5
-ggsave("output/fig5_pr_curve.png", fig5, width = 8.5, height = 6.2, dpi = 320, bg = "white")
+ggsave("output/04_ml_models/fig5_pr_curve.png", fig5, width = 8.5, height = 6.2, dpi = 320, bg = "white")
 
 
 desert_results <- tibble(
@@ -214,7 +214,7 @@ desert_results <- tibble(
 )
 
 desert_results
-write_csv(desert_results, "output/table_desert_prediction.csv")
+write_csv(desert_results, "output/04_ml_models/table_desert_prediction.csv")
 
 capture.output(
   show_best(desert_tune, metric = "pr_auc"),
@@ -222,7 +222,7 @@ capture.output(
   count(desert_preds, desert, persistence),
   persist_pt,
   vip::vi(extract_fit_parsnip(desert_final)),
-  file = "output/desert_rf_output.txt"
+  file = "output/04_ml_models/desert_rf_output.txt"
 )
 
 
@@ -331,7 +331,7 @@ circ_results <- circ_long |>
   arrange(sample, rmse)
 
 circ_results
-write_csv(circ_results, "output/table_circ_prediction.csv")
+write_csv(circ_results, "output/04_ml_models/table_circ_prediction.csv")
 
 
 # Fig6: model comparison on the 2020 test set (counties also in 2018, so all four models are comparable)
@@ -358,7 +358,7 @@ fig6 <- ggplot(fig6_data, aes(rsq_trad, model)) +
   theme(panel.grid.major.y = element_blank())
 
 fig6 # 
-ggsave("output/fig6_circ_model_comparison.png", fig6, width = 8.5, height = 4.6, dpi = 320, bg = "white")
+ggsave("output/04_ml_models/fig6_circ_model_comparison.png", fig6, width = 8.5, height = 4.6, dpi = 320, bg = "white")
 
 
 # Fig7: predicted vs actual circulation, random forest, 2020
@@ -382,7 +382,7 @@ fig7 <- ggplot(circ_preds, aes(log_circ, rf)) +
 
 
 fig7 # 
-ggsave("output/fig7_circ_pred_vs_actual.png", fig7, width = 7, height = 7, dpi = 320, bg = "white")
+ggsave("output/04_ml_models/fig7_circ_pred_vs_actual.png", fig7, width = 7, height = 7, dpi = 320, bg = "white")
 
 
 

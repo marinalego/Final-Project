@@ -11,7 +11,7 @@ library(tigris)
 tidymodels_prefer()
 set.seed(8009)
 options(tigris_use_cache = TRUE)
-out_dir <- 'output/prediction_2024'
+out_dir <- 'output/05_prediction_2024'
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 #figure settings
@@ -120,7 +120,7 @@ print(missingness)
 # Reuse the hyperparameters selected in 04_ml_models.R.
 # First run 04_ml_models.R to save output/desert_rf_best_params.csv.
 
-params_path <- 'output/desert_rf_best_params.csv'
+params_path <- 'output/04_ml_models/desert_rf_best_params.csv'
 if (!file.exists(params_path)) {
   stop('Missing ', params_path, '. Run 04_ml_models.R first.')
 }
@@ -132,7 +132,7 @@ print(best)
 
 # Threshold selection using 2020 test data
 desert_preds <- read_csv(
-  'output/desert_rf_predictions_2020.csv',
+  'output/04_ml_models/desert_rf_predictions_2020.csv',
   col_types = cols(county_fips = col_character())) |>
   mutate(desert = factor(desert, levels = c('desert', 'paper')))
 
