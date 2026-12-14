@@ -87,16 +87,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-scope-of-the-problem" id="toc-the-scope-of-the-problem" class="nav-link active" data-scroll-target="#the-scope-of-the-problem">1. The scope of the problem</a></li>
-  <li><a href="#who-lives-in-news-deserts" id="toc-who-lives-in-news-deserts" class="nav-link" data-scroll-target="#who-lives-in-news-deserts">2. Who lives in news deserts?</a></li>
-  <li><a href="#which-variables-matter-holding-all-others-constant" id="toc-which-variables-matter-holding-all-others-constant" class="nav-link" data-scroll-target="#which-variables-matter-holding-all-others-constant">3. Which variables matter, holding all others constant?</a></li>
-  <li><a href="#which-variables-are-associated-with-higher-circulation" id="toc-which-variables-are-associated-with-higher-circulation" class="nav-link" data-scroll-target="#which-variables-are-associated-with-higher-circulation">4. Which variables are associated with higher circulation?</a></li>
-  <li><a href="#prediction-can-we-forecast-news-deserts" id="toc-prediction-can-we-forecast-news-deserts" class="nav-link" data-scroll-target="#prediction-can-we-forecast-news-deserts">5. Prediction: can we forecast news deserts?</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#scope-of-the-problem" id="toc-scope-of-the-problem" class="nav-link" data-scroll-target="#scope-of-the-problem">2. Scope of the Problem</a></li>
+  <li><a href="#who-lives-in-news-deserts" id="toc-who-lives-in-news-deserts" class="nav-link" data-scroll-target="#who-lives-in-news-deserts">3. Who lives in news deserts?</a></li>
+  <li><a href="#which-variables-matter-holding-all-others-constant" id="toc-which-variables-matter-holding-all-others-constant" class="nav-link" data-scroll-target="#which-variables-matter-holding-all-others-constant">4. Which variables matter, holding all others constant?</a></li>
+  <li><a href="#which-variables-are-associated-with-higher-circulation" id="toc-which-variables-are-associated-with-higher-circulation" class="nav-link" data-scroll-target="#which-variables-are-associated-with-higher-circulation">5. Which variables are associated with higher circulation?</a></li>
+  <li><a href="#prediction-can-we-forecast-news-deserts" id="toc-prediction-can-we-forecast-news-deserts" class="nav-link" data-scroll-target="#prediction-can-we-forecast-news-deserts">6. Prediction: can we forecast news deserts?</a>
   <ul class="collapse">
   <li><a href="#predicting-news-deserts" id="toc-predicting-news-deserts" class="nav-link" data-scroll-target="#predicting-news-deserts">Predicting news deserts</a></li>
   <li><a href="#predicting-circulation" id="toc-predicting-circulation" class="nav-link" data-scroll-target="#predicting-circulation">Predicting circulation</a></li>
   </ul></li>
-  <li><a href="#model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" id="toc-model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" class="nav-link" data-scroll-target="#model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024">6. Model Implementation: Which counties are at high risk of being news deserts in 2024?</a>
+  <li><a href="#model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" id="toc-model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" class="nav-link" data-scroll-target="#model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024">7. Model Implementation: Which counties are at high risk of being news deserts in 2024?</a>
   <ul class="collapse">
   <li><a href="#classification-threshold-selection" id="toc-classification-threshold-selection" class="nav-link" data-scroll-target="#classification-threshold-selection">Classification threshold selection</a></li>
   <li><a href="#distribution-of-predicted-news-desert-risk-in-2024" id="toc-distribution-of-predicted-news-desert-risk-in-2024" class="nav-link" data-scroll-target="#distribution-of-predicted-news-desert-risk-in-2024">Distribution of predicted news desert risk in 2024</a></li>
@@ -104,6 +105,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#how-does-predicted-risk-differ-by-previous-newspaper-status" id="toc-how-does-predicted-risk-differ-by-previous-newspaper-status" class="nav-link" data-scroll-target="#how-does-predicted-risk-differ-by-previous-newspaper-status">How does predicted risk differ by previous newspaper status?</a></li>
   <li><a href="#geographic-distribution-of-predicted-news-desert-risk" id="toc-geographic-distribution-of-predicted-news-desert-risk" class="nav-link" data-scroll-target="#geographic-distribution-of-predicted-news-desert-risk">Geographic distribution of predicted news desert risk</a></li>
   </ul></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">8. Bibliography</a></li>
   </ul>
 </nav>
     </div>
@@ -142,8 +144,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="the-scope-of-the-problem" class="level2">
-<h2 class="anchored" data-anchor-id="the-scope-of-the-problem">1. The scope of the problem</h2>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>Research has shown that more than 2,000 newspapers have closed across the U.S. since 2004 (Hayes and Lawless 2021), leaving many communities with limited or no local news coverage. At the same time, local newspapers are the main way voters learn what state and local officials do, which allows them to keep officeholders accountable, and a local news is also strongly associated with higher participation and political knowledge (Arnold 2004; Hayes and Lawless 2015, 2021).</p>
+<p>Studying this decline requires clean and complete data, which is scarce. The most widely used source, UNC News Deserts Database (Abernathy 2020) is unique because it goes beyond recording whether a country has a local paper and also reports circulation. This is rare because circulation figures are not often made public. However, they are crucial pieces of information for claims about how local news affects voters since the paper’s reach says more about its influence that a variable that just captures its existence. The database is limited since it only covers snapshot years (2004, 2014, 2016, 2018, and 2020), resulting in long gaps between observations and the most recent update being 6 years old.</p>
+<p>This project asks whether county characteristics can fill that gap. Specifically, can a county’s demographic and political demographics predict whether it has a local newspaper and its circulation? To do so, we combine the UNC News Desert Database with American Community Survey estimates pulled through Census API and county presidential election returns from the MIT Election Data and Science Lab. Using the 2014-2018 snapshot years to train random forest models and the 2020 snapshot to test them, we predict both news desert status and circulation per 100 households. We then map the results and apply the model to 2024 county data to flag counties at high risk of becoming news deserts. Importantly, we find that county characteristics, particularly population, predict news deserts better than randomly or by chance, but that also that a county’s own past newspaper status works best.</p>
+</section>
+<section id="scope-of-the-problem" class="level2">
+<h2 class="anchored" data-anchor-id="scope-of-the-problem">2. Scope of the Problem</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -232,7 +240,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 <section id="who-lives-in-news-deserts" class="level2">
-<h2 class="anchored" data-anchor-id="who-lives-in-news-deserts">2. Who lives in news deserts?</h2>
+<h2 class="anchored" data-anchor-id="who-lives-in-news-deserts">3. Who lives in news deserts?</h2>
 <p><strong>Figure 3.</strong> Comparison of the average news desert with the average county that has at least one paper (2020), one variable at a time, in standard deviations.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -251,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 <section id="which-variables-matter-holding-all-others-constant" class="level2">
-<h2 class="anchored" data-anchor-id="which-variables-matter-holding-all-others-constant">3. Which variables matter, holding all others constant?</h2>
+<h2 class="anchored" data-anchor-id="which-variables-matter-holding-all-others-constant">4. Which variables matter, holding all others constant?</h2>
 <p>Below is the logistic regression of news deserts on all variables together (n = 2,747 counties). Predictors are standardized so each result is the effect of a 1 SD increase, holding everything else constant. Race and ethnicity are compared with the white share. Median age was left out because it overlaps with the shares under 18 and over 65.</p>
 <p><strong>Figure 4.</strong> Odds ratios with 95% confidence intervals, with below 1 indicating less likely to be a news desert and above 1 more likely. Gray lines and dots indicate not statistically significant, while blue and red show statistical significance.</p>
 <p><img src="output/03_descriptive/fig4_logit_odds.png" class="img-fluid"></p>
@@ -310,7 +318,7 @@ AIC: 817.08
 Number of Fisher Scoring iterations: 7</code></pre>
 </section>
 <section id="which-variables-are-associated-with-higher-circulation" class="level2">
-<h2 class="anchored" data-anchor-id="which-variables-are-associated-with-higher-circulation">4. Which variables are associated with higher circulation?</h2>
+<h2 class="anchored" data-anchor-id="which-variables-are-associated-with-higher-circulation">5. Which variables are associated with higher circulation?</h2>
 <p>Below is the OLS regression of log circulation per 100 households on all variables for 2020 counties with at least one newspaper (n = 2549). Predictors are standardized, so each result is the effect of a 1 SD increase, holding everything else constant. Circulation is logged because it is right skewed since a few counties have very high circulation, so the log keeps them from driving the results.</p>
 <p><strong>Key results.</strong> Six variables are statistically significant at the 5% level:</p>
 <ol type="1">
@@ -371,7 +379,7 @@ Multiple R-squared:  0.1587,    Adjusted R-squared:  0.1537
 F-statistic: 31.85 on 15 and 2533 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="prediction-can-we-forecast-news-deserts" class="level2">
-<h2 class="anchored" data-anchor-id="prediction-can-we-forecast-news-deserts">5. Prediction: can we forecast news deserts?</h2>
+<h2 class="anchored" data-anchor-id="prediction-can-we-forecast-news-deserts">6. Prediction: can we forecast news deserts?</h2>
 <section id="predicting-news-deserts" class="level3">
 <h3 class="anchored" data-anchor-id="predicting-news-deserts">Predicting news deserts</h3>
 <p>We trained a random forest model (500 trees) on the 2014, 2016, and 2018 snapshots and tested it once on 2020. Model settings (mtry = 6, min_n = 18) were tuned with 5-fold cross validation grouped by county, so the same county never appears in both the training and the validation folds. Missing predictor values were filled with the median inside the recipe. Since only about 6% of counties are news deserts, we evaluate the model with the area under the precision-recall curve rather than accuracy. A model that predicted “no desert” for every county would be 94% accurate but useless.</p>
@@ -459,7 +467,7 @@ F-statistic: 31.85 on 15 and 2533 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 </section>
 <section id="model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024" class="level2">
-<h2 class="anchored" data-anchor-id="model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024">6. Model Implementation: Which counties are at high risk of being news deserts in 2024?</h2>
+<h2 class="anchored" data-anchor-id="model-implementation-which-counties-are-at-high-risk-of-being-news-deserts-in-2024">7. Model Implementation: Which counties are at high risk of being news deserts in 2024?</h2>
 <p>We extended the random forest classification model by refitting it on all four historical snapshots (2014, 2016, 2018, and 2020), using the hyperparameters selected in the previous analysis. The model was then applied to county-level demographic and electoral characteristics derived from the 2024 ACS 5-year estimates and presidential election returns. Predicted news desert probabilities were generated for 2,971 counties.</p>
 <section id="classification-threshold-selection" class="level3">
 <h3 class="anchored" data-anchor-id="classification-threshold-selection">Classification threshold selection</h3>
@@ -695,9 +703,18 @@ F-statistic: 31.85 on 15 and 2533 DF,  p-value: &lt; 2.2e-16</code></pre>
 <li>Connecticut is excluded because of changes in county-level geographic boundaries. Alaska, Virginia, and Kalawao County, HI, are also excluded, consistent with the earlier geographic exclusions.</li>
 <li>The predicted probabilities should be interpreted as model-based risk estimates rather than confirmed news desert status or calibrated probabilities.</li>
 </ul>
-
-
 </section>
+</section>
+<section id="bibliography" class="level2">
+<h2 class="anchored" data-anchor-id="bibliography">8. Bibliography</h2>
+<p>Abernathy, Penelope Muse. 2020. “US News Deserts Database.” https://usnewsdeserts.cislm.org/ (September 27, 2026).</p>
+<p>Arnold, R. Douglas. 2004. Congress, the Press, and Political Accountability. New York: Russell Sage Foundation.</p>
+<p>Hayes, Danny, and Jennifer L. Lawless. 2015. “As Local News Goes, So Goes Citizen Engagement: Media, Knowledge, and Participation in US House Elections.” The Journal of Politics 77(2): 447–62. doi:10.1086/679749.</p>
+<p>Hayes, Danny, and Jennifer L. Lawless. 2021. News Hole: The Demise of Local Journalism and Political Engagement. Cambridge, UK: Cambridge University Press.</p>
+<p>MIT Election Data and Science Lab. 2018. “County Presidential Election Returns 2000–2024.” Harvard Dataverse, V[X]. https://doi.org/10.7910/DVN/VOQCHQ.</p>
+<p>U.S. Census Bureau. 2024. “American Community Survey 5-Year Estimates, 2010–2024.” Retrieved via the Census Bureau API. https://www.census.gov/data/developers/data-sets/acs-5year.html.</p>
+
+
 </section>
 
 </main> <!-- /main -->

@@ -5,7 +5,16 @@ author: "Marina Legorreta, Sieun Sim, Sejin Kim"
 date: "December 15, 2026"
 ---
 
-## 1. The scope of the problem
+## 1. Introduction
+
+Research has shown that more than 2,000 newspapers have closed across the U.S. since 2004 (Hayes and Lawless 2021), leaving many communities with limited or no local news coverage. At the same time, local newspapers are the main way voters learn what state and local officials do, which allows them to keep officeholders accountable, and a local news is also strongly associated with higher participation and political knowledge (Arnold 2004; Hayes and Lawless 2015, 2021).
+ 
+Studying this decline requires clean and complete data, which is scarce. The most widely used source, UNC News Deserts Database (Abernathy 2020) is unique because it goes beyond recording whether a country has a local paper and also reports circulation. This is rare because circulation figures are not often made public. However, they are crucial pieces of information for claims about how local news affects voters since the paper's reach says more about its influence that a variable that just captures its existence. The database is limited since it only covers snapshot years (2004, 2014, 2016, 2018, and 2020), resulting in long gaps between observations and the most recent update being 6 years old.
+
+This project asks whether county characteristics can fill that gap. Specifically, can a county's demographic and political demographics predict whether it has a local newspaper and its circulation? To do so, we combine the UNC News Desert Database with American Community Survey estimates pulled through Census API and county presidential election returns from the MIT Election Data and Science Lab. Using the 2014-2018 snapshot years to train random forest models and the 2020 snapshot to test them, we predict both news desert status and circulation per 100 households. We then map the results and apply the model to 2024 county data to flag counties at high risk of becoming news deserts. Importantly, we find that county characteristics, particularly population, predict news deserts better than randomly or by chance, but that also that a county's own past newspaper status works best. 
+
+
+## 2. Scope of the Problem 
 
 | Year | News deserts | Share of counties | One paper or none | Total newspapers | Average papers per county | Median papers per county | Median circulation per 100 households\* |
 |---------|---------|---------|---------|---------|---------|---------|---------|
@@ -30,7 +39,7 @@ date: "December 15, 2026"
 
 ![Newspaper decline](output/03_descriptive/fig2_decline.png)
 
-## 2. Who lives in news deserts?
+## 3. Who lives in news deserts?
 
 **Figure 3.** Comparison of the average news desert with the average county that has at least one paper (2020), one variable at a time, in standard deviations.
 
@@ -50,7 +59,7 @@ News deserts are:
 
 - Less politically engaged and competitive: lower turnout (-0.35), less Democratic (-0.21), and larger electoral margins (0.29).
 
-## 3. Which variables matter, holding all others constant?
+## 4. Which variables matter, holding all others constant?
 
 Below is the logistic regression of news deserts on all variables together (n = 2,747 counties). Predictors are standardized so each result is the effect of a 1 SD increase, holding everything else constant. Race and ethnicity are compared with the white share. Median age was left out because it overlaps with the shares under 18 and over 65.
 
@@ -120,7 +129,7 @@ AIC: 817.08
 Number of Fisher Scoring iterations: 7
 ```
 
-## 4. Which variables are associated with higher circulation?
+## 5. Which variables are associated with higher circulation?
 
 Below is the OLS regression of log circulation per 100 households on all variables for 2020 counties with at least one newspaper (n = 2549). Predictors are standardized, so each result is the effect of a 1 SD increase, holding everything else constant. Circulation is logged because it is right skewed since a few counties have very high circulation, so the log keeps them from driving the results.
 
@@ -193,7 +202,7 @@ Multiple R-squared:  0.1587,    Adjusted R-squared:  0.1537
 F-statistic: 31.85 on 15 and 2533 DF,  p-value: < 2.2e-16
 ```
 
-## 5. Prediction: can we forecast news deserts? 
+## 6. Prediction: can we forecast news deserts? 
 
 ### Predicting news deserts 
 
@@ -243,7 +252,7 @@ We used the same design to predict circulation per 100 households (logged) for c
 - Figure 7 shows the model pulls predictions toward the middle: it over-predicts counties with very low circulation and under-predicts those with very high circulation.
 - As with news deserts, last period's circulation is a far better predictor (R-squared = 0.92), because circulation changes slowly.
 
-## 6. Model Implementation: Which counties are at high risk of being news deserts in 2024?
+## 7. Model Implementation: Which counties are at high risk of being news deserts in 2024?
 
 We extended the random forest classification model by refitting it on all four historical snapshots (2014, 2016, 2018, and 2020), using the hyperparameters selected in the previous analysis. The model was then applied to county-level demographic and electoral characteristics derived from the 2024 ACS 5-year estimates and presidential election returns. Predicted news desert probabilities were generated for 2,971 counties.
 
@@ -369,3 +378,19 @@ The geographic distribution suggests that targeted regional monitoring could com
 - Missing predictor values are handled using median imputation. Turnout is missing for 244 counties (8.2%), while median household income, Democratic vote share, and electoral margin each have one missing observation.
 - Connecticut is excluded because of changes in county-level geographic boundaries. Alaska, Virginia, and Kalawao County, HI, are also excluded, consistent with the earlier geographic exclusions.
 - The predicted probabilities should be interpreted as model-based risk estimates rather than confirmed news desert status or calibrated probabilities.
+
+
+## 8. Bibliography
+
+Abernathy, Penelope Muse. 2020. “US News Deserts Database.” https://usnewsdeserts.cislm.org/ (September 27, 2026). 
+
+Arnold, R. Douglas. 2004. Congress, the Press, and Political Accountability. New York: Russell Sage Foundation. 
+
+Hayes, Danny, and Jennifer L. Lawless. 2015. “As Local News Goes, So Goes Citizen Engagement: Media, Knowledge, and Participation in US House Elections.” The Journal of Politics 77(2): 447–62. doi:10.1086/679749. 
+
+Hayes, Danny, and Jennifer L. Lawless. 2021. News Hole: The Demise of Local Journalism and Political Engagement. Cambridge, UK: Cambridge University Press. 
+
+MIT Election Data and Science Lab. 2018. "County Presidential Election Returns 2000–2024." Harvard Dataverse, V[X]. https://doi.org/10.7910/DVN/VOQCHQ.
+
+U.S. Census Bureau. 2024. "American Community Survey 5-Year Estimates, 2010–2024." Retrieved via the Census Bureau API. https://www.census.gov/data/developers/data-sets/acs-5year.html.
+
